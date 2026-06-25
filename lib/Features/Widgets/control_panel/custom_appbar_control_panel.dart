@@ -8,16 +8,8 @@ import 'package:division_head_application/Features/Widgets/custom_text.dart';
 import 'package:flutter/material.dart';
 import 'package:popover/popover.dart';
 
-class CustomRowAppbar extends StatelessWidget {
-  final String nameUser;
-  final String imageUserUrl;
-  final String governmentEntityUser;
-  const CustomRowAppbar({
-    super.key,
-    required this.nameUser,
-    required this.imageUserUrl,
-    required this.governmentEntityUser,
-  });
+class CustomAppbarControlPanel extends StatelessWidget {
+  const CustomAppbarControlPanel({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -25,45 +17,28 @@ class CustomRowAppbar extends StatelessWidget {
       margin: EdgeInsets.only(
         right: context.width(18),
         left: context.width(18),
-        top: context.height(24),
+        top: context.height(32),
       ),
-
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          Container(
-            width: context.width(64),
-            height: context.width(64),
-            decoration: BoxDecoration(
-              color: ColorConstant.greyLight,
-              image: DecorationImage(
-                fit: BoxFit.cover,
-                image: NetworkImage(imageUserUrl),
-              ),
-              borderRadius: BorderRadius.circular(90),
-              border: Border.all(
-                color: ColorConstant.greyLight,
-                width: context.width(1),
-              ),
-            ),
-          ),
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               CustomText(
-                text: nameUser,
+                text: "مرحباً بك , السيد/ة رئيس الشعبة",
                 color: ColorConstant.black,
                 size: context.fontSize(18),
                 fontWeight: FontWeight.bold,
                 paddingRight: context.width(8),
               ),
               CustomText(
-                text: "موظف $governmentEntityUser",
+                text: "نظرة عامة على حالة العمليات ضمن الشعبة",
                 color: ColorConstant.black,
-                size: context.fontSize(14),
-                fontWeight: FontWeight.bold,
+                size: context.fontSize(12),
+                fontWeight: FontWeight.w600,
                 paddingRight: context.width(8),
-                paddingTop: context.height(4),
+                paddingTop: context.height(6),
                 paddingBottom: context.height(8),
               ),
             ],

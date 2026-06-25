@@ -7,10 +7,10 @@ import 'package:division_head_application/Core/extension/screen_size_extension.d
 import 'package:division_head_application/Features/Auth/login/Data/Model/login_entity.dart';
 import 'package:division_head_application/Features/Auth/login/cubit/login_cubit.dart';
 import 'package:division_head_application/Features/Auth/login/cubit/login_password_visibility_cubit.dart';
-import 'package:division_head_application/Features/User/transactions_page/presentation/transactions_page.dart';
 import 'package:division_head_application/Features/Widgets/custom_button.dart';
 import 'package:division_head_application/Features/Widgets/custom_text.dart';
 import 'package:division_head_application/Features/Widgets/custom_text_form_field.dart';
+import 'package:division_head_application/app_router.dart';
 import 'package:division_head_application/injection.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -139,14 +139,7 @@ class _LoginPageState extends State<LoginPage> {
                             ),
                           ),
                       success: (LoginEntity loginEntity) {
-                        context.pushAndRemoveUntil(
-                          TransactionsPage(
-                            nameUser: loginEntity.nameUser,
-                            imageUserUrl: loginEntity.imageUserUrl,
-                            governmentEntityUser:
-                                loginEntity.governmentEntityUser,
-                          ),
-                        );
+                        context.goTo(AppRoutes.controlPanel);
                       },
                     );
                   },

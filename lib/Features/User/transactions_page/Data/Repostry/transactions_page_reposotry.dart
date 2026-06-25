@@ -20,19 +20,23 @@ class TransactionsPageReposotryImpl implements BaseReposotrytransactionsPage {
   @override
   Future<Either<NetworkExceptions, TransactionsPageEntity>> transactionsPage(
     String? search,
+    String? selectedWhoTransaction,
     String? selectedStatus,
     String? selectedDay,
     String? selectedMonth,
     String? selectedYear,
+    bool isArchived,
   ) async {
     if (await _networkInfo.isConnected) {
       try {
         final response = await _transactionsPageWebService.transactionsPage(
           search,
+          selectedWhoTransaction,
           selectedStatus,
           selectedDay,
           selectedMonth,
           selectedYear,
+          isArchived,
         );
         return Right(response);
       } catch (e) {

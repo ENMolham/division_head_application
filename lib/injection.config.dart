@@ -26,6 +26,22 @@ import 'Features/Auth/login/cubit/login_password_visibility_cubit.dart' as _i72;
 import 'Features/Auth/login/Data/Repostry/basereposotry_login.dart' as _i848;
 import 'Features/Auth/login/Data/Repostry/login_reposotry.dart' as _i983;
 import 'Features/Auth/login/Data/Web%20Service/login_webservice.dart' as _i786;
+import 'Features/User/complaints_page/cubit/complaints_page_cubit.dart'
+    as _i775;
+import 'Features/User/complaints_page/Data/Repostry/basereposotry_complaints_page.dart'
+    as _i171;
+import 'Features/User/complaints_page/Data/Repostry/complaints_page_reposotry.dart'
+    as _i709;
+import 'Features/User/complaints_page/Data/Web%20Service/complaints_page_webservice.dart'
+    as _i828;
+import 'Features/User/detailes_complaints_page/cubit/detailes_complaints_page_cubit.dart'
+    as _i141;
+import 'Features/User/detailes_complaints_page/Data/Repostry/basereposotry_detailes_complaints_page.dart'
+    as _i963;
+import 'Features/User/detailes_complaints_page/Data/Repostry/detailes_complaints_page_reposotry.dart'
+    as _i943;
+import 'Features/User/detailes_complaints_page/Data/Web%20Service/detailes_complaints_page_webservice.dart'
+    as _i720;
 import 'Features/User/detailes_transactions_page/cubit/detailes_transactions_page_cubit.dart'
     as _i608;
 import 'Features/User/detailes_transactions_page/Data/Repostry/basereposotry_detailes_transactions_page.dart'
@@ -50,6 +66,21 @@ import 'Features/User/detailes_transactions_page/manager/change_status/Data/Repo
     as _i410;
 import 'Features/User/detailes_transactions_page/manager/change_status/Data/Web%20Service/change_status_webservice.dart'
     as _i569;
+import 'Features/User/employee_detailes_page/cubit/employee_detailes_page_cubit.dart'
+    as _i5;
+import 'Features/User/employee_detailes_page/Data/Repostry/basereposotry_employee_detailes_page.dart'
+    as _i17;
+import 'Features/User/employee_detailes_page/Data/Repostry/employee_detailes_page_reposotry.dart'
+    as _i616;
+import 'Features/User/employee_detailes_page/Data/Web%20Service/employee_detailes_page_webservice.dart'
+    as _i6;
+import 'Features/User/employees_page/cubit/employees_page_cubit.dart' as _i371;
+import 'Features/User/employees_page/Data/Repostry/basereposotry_employees_page.dart'
+    as _i566;
+import 'Features/User/employees_page/Data/Repostry/employees_page_reposotry.dart'
+    as _i567;
+import 'Features/User/employees_page/Data/Web%20Service/transactions_page_webservice.dart'
+    as _i710;
 import 'Features/User/notification_page/cubit/notification_cubit.dart' as _i912;
 import 'Features/User/notification_page/Data/Repostry/basereposotry_notification.dart'
     as _i101;
@@ -92,25 +123,104 @@ extension GetItInjectableX on _i174.GetIt {
     gh.singleton<_i131.SharedPreferencesUtils>(
       () => thirdPartyInjection.sharedPreferencesUtils,
     );
+    gh.lazySingleton<_i1071.NetworkInfo>(
+      () => _i1071.NetworkInfoImpl(connectivity: gh<_i895.Connectivity>()),
+    );
     gh.singleton<_i989.ApiConsumer>(() => _i425.DioConsumer(gh<_i361.Dio>()));
+    gh.singleton<_i720.DetailesComplaintsPageWebService>(
+      () => _i720.DetailesComplaintsPageWebServiceImpl(gh<_i989.ApiConsumer>()),
+    );
+    gh.singleton<_i927.NotificationWebService>(
+      () => _i927.NotificationWebServiceImpl(gh<_i989.ApiConsumer>()),
+    );
     gh.singleton<_i139.TransactionsPageWebService>(
       () => _i139.TransactionsPageWebServiceImpl(gh<_i989.ApiConsumer>()),
+    );
+    gh.singleton<_i710.EmployeesPageWebService>(
+      () => _i710.EmployeesPageWebServiceImpl(gh<_i989.ApiConsumer>()),
+    );
+    gh.singleton<_i6.EmployeeDetailesPageWebService>(
+      () => _i6.EmployeeDetailesPageWebServiceImpl(gh<_i989.ApiConsumer>()),
+    );
+    gh.singleton<_i101.BaseReposotrynotification>(
+      () => _i95.NotificationReposotryImpl(
+        networkInfo: gh<_i1071.NetworkInfo>(),
+        notificationWebService: gh<_i927.NotificationWebService>(),
+      ),
+    );
+    gh.singleton<_i17.BaseReposotryemployeeDetailesPage>(
+      () => _i616.EmployeeDetailesPageReposotryImpl(
+        networkInfo: gh<_i1071.NetworkInfo>(),
+        employeeDetailesPageWebService:
+            gh<_i6.EmployeeDetailesPageWebService>(),
+      ),
+    );
+    gh.factory<_i5.EmployeeDetailesPageCubit>(
+      () => _i5.EmployeeDetailesPageCubit(
+        gh<_i17.BaseReposotryemployeeDetailesPage>(),
+      ),
+    );
+    gh.singleton<_i588.LogOutWebService>(
+      () => _i588.LogOutWebServiceImpl(gh<_i989.ApiConsumer>()),
+    );
+    gh.singleton<_i569.ChangeStatusWebService>(
+      () => _i569.ChangeStatusWebServiceImpl(gh<_i989.ApiConsumer>()),
+    );
+    gh.singleton<_i828.ComplaintsPageWebService>(
+      () => _i828.ComplaintsPageWebServiceImpl(gh<_i989.ApiConsumer>()),
+    );
+    gh.singleton<_i786.LoginWebService>(
+      () => _i786.LoginWebServiceImpl(gh<_i989.ApiConsumer>()),
+    );
+    gh.singleton<_i171.BaseReposotrycomplaintsPage>(
+      () => _i709.ComplaintsPageReposotryImpl(
+        networkInfo: gh<_i1071.NetworkInfo>(),
+        complaintsPageWebService: gh<_i828.ComplaintsPageWebService>(),
+      ),
     );
     gh.singleton<_i856.DetailesTransactionsPageWebService>(
       () =>
           _i856.DetailesTransactionsPageWebServiceImpl(gh<_i989.ApiConsumer>()),
     );
-    gh.singleton<_i927.NotificationWebService>(
-      () => _i927.NotificationWebServiceImpl(gh<_i989.ApiConsumer>()),
+    gh.singleton<_i765.AddRepliyWebService>(
+      () => _i765.AddRepliyWebServiceImpl(gh<_i989.ApiConsumer>()),
     );
-    gh.lazySingleton<_i1071.NetworkInfo>(
-      () => _i1071.NetworkInfoImpl(connectivity: gh<_i895.Connectivity>()),
+    gh.singleton<_i462.BaseReposotryaddRepliy>(
+      () => _i770.AddRepliyReposotryImpl(
+        networkInfo: gh<_i1071.NetworkInfo>(),
+        addRepliyWebService: gh<_i765.AddRepliyWebService>(),
+      ),
     );
-    gh.singleton<_i588.LogOutWebService>(
-      () => _i588.LogOutWebServiceImpl(gh<_i989.ApiConsumer>()),
+    gh.singleton<_i566.BaseReposotryemployeesPage>(
+      () => _i567.EmployeesPageReposotryImpl(
+        networkInfo: gh<_i1071.NetworkInfo>(),
+        employeesPageWebService: gh<_i710.EmployeesPageWebService>(),
+      ),
     );
-    gh.singleton<_i786.LoginWebService>(
-      () => _i786.LoginWebServiceImpl(gh<_i989.ApiConsumer>()),
+    gh.singleton<_i963.BaseReposotrydetailesComplaintsPage>(
+      () => _i943.DetailesComplaintsPageReposotryImpl(
+        networkInfo: gh<_i1071.NetworkInfo>(),
+        detailesComplaintsPageWebService:
+            gh<_i720.DetailesComplaintsPageWebService>(),
+      ),
+    );
+    gh.singleton<_i1038.BaseReposotrytransactionsPage>(
+      () => _i638.TransactionsPageReposotryImpl(
+        networkInfo: gh<_i1071.NetworkInfo>(),
+        transactionsPageWebService: gh<_i139.TransactionsPageWebService>(),
+      ),
+    );
+    gh.factory<_i912.NotificationCubit>(
+      () => _i912.NotificationCubit(gh<_i101.BaseReposotrynotification>()),
+    );
+    gh.singleton<_i848.BaseReposotryLogin>(
+      () => _i983.LoginReposotryImpl(
+        networkInfo: gh<_i1071.NetworkInfo>(),
+        loginWebService: gh<_i786.LoginWebService>(),
+      ),
+    );
+    gh.factory<_i371.EmployeesPageCubit>(
+      () => _i371.EmployeesPageCubit(gh<_i566.BaseReposotryemployeesPage>()),
     );
     gh.singleton<_i191.BaseReposotrydetailesTransactionsPage>(
       () => _i69.DetailesTransactionsPageReposotryImpl(
@@ -119,43 +229,13 @@ extension GetItInjectableX on _i174.GetIt {
             gh<_i856.DetailesTransactionsPageWebService>(),
       ),
     );
-    gh.singleton<_i477.BaseReposotrylogOut>(
-      () => _i32.LogOutReposotryImpl(
-        networkInfo: gh<_i1071.NetworkInfo>(),
-        logOutWebService: gh<_i588.LogOutWebService>(),
+    gh.factory<_i146.TransactionsPageCubit>(
+      () => _i146.TransactionsPageCubit(
+        gh<_i1038.BaseReposotrytransactionsPage>(),
       ),
     );
-    gh.factory<_i608.DetailesTransactionsPageCubit>(
-      () => _i608.DetailesTransactionsPageCubit(
-        gh<_i191.BaseReposotrydetailesTransactionsPage>(),
-      ),
-    );
-    gh.singleton<_i101.BaseReposotrynotification>(
-      () => _i95.NotificationReposotryImpl(
-        networkInfo: gh<_i1071.NetworkInfo>(),
-        notificationWebService: gh<_i927.NotificationWebService>(),
-      ),
-    );
-    gh.singleton<_i848.BaseReposotryLogin>(
-      () => _i983.LoginReposotryImpl(
-        networkInfo: gh<_i1071.NetworkInfo>(),
-        loginWebService: gh<_i786.LoginWebService>(),
-      ),
-    );
-    gh.singleton<_i765.AddRepliyWebService>(
-      () => _i765.AddRepliyWebServiceImpl(gh<_i989.ApiConsumer>()),
-    );
-    gh.singleton<_i569.ChangeStatusWebService>(
-      () => _i569.ChangeStatusWebServiceImpl(gh<_i989.ApiConsumer>()),
-    );
-    gh.singleton<_i1038.BaseReposotrytransactionsPage>(
-      () => _i638.TransactionsPageReposotryImpl(
-        networkInfo: gh<_i1071.NetworkInfo>(),
-        transactionsPageWebService: gh<_i139.TransactionsPageWebService>(),
-      ),
-    );
-    gh.factory<_i413.LogOutCubit>(
-      () => _i413.LogOutCubit(gh<_i477.BaseReposotrylogOut>()),
+    gh.factory<_i1031.AddRepliyCubit>(
+      () => _i1031.AddRepliyCubit(gh<_i462.BaseReposotryaddRepliy>()),
     );
     gh.singleton<_i429.BaseReposotrychangeStatus>(
       () => _i410.ChangeStatusReposotryImpl(
@@ -163,12 +243,26 @@ extension GetItInjectableX on _i174.GetIt {
         changeStatusWebService: gh<_i569.ChangeStatusWebService>(),
       ),
     );
-    gh.factory<_i912.NotificationCubit>(
-      () => _i912.NotificationCubit(gh<_i101.BaseReposotrynotification>()),
+    gh.factory<_i775.ComplaintsPageCubit>(
+      () => _i775.ComplaintsPageCubit(gh<_i171.BaseReposotrycomplaintsPage>()),
     );
-    gh.factory<_i146.TransactionsPageCubit>(
-      () => _i146.TransactionsPageCubit(
-        gh<_i1038.BaseReposotrytransactionsPage>(),
+    gh.factory<_i923.ChangeStatusCubit>(
+      () => _i923.ChangeStatusCubit(gh<_i429.BaseReposotrychangeStatus>()),
+    );
+    gh.factory<_i608.DetailesTransactionsPageCubit>(
+      () => _i608.DetailesTransactionsPageCubit(
+        gh<_i191.BaseReposotrydetailesTransactionsPage>(),
+      ),
+    );
+    gh.factory<_i141.DetailesComplaintsPageCubit>(
+      () => _i141.DetailesComplaintsPageCubit(
+        gh<_i963.BaseReposotrydetailesComplaintsPage>(),
+      ),
+    );
+    gh.singleton<_i477.BaseReposotrylogOut>(
+      () => _i32.LogOutReposotryImpl(
+        networkInfo: gh<_i1071.NetworkInfo>(),
+        logOutWebService: gh<_i588.LogOutWebService>(),
       ),
     );
     gh.factory<_i323.LoginCubit>(
@@ -177,17 +271,11 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i131.SharedPreferencesUtils>(),
       ),
     );
-    gh.singleton<_i462.BaseReposotryaddRepliy>(
-      () => _i770.AddRepliyReposotryImpl(
-        networkInfo: gh<_i1071.NetworkInfo>(),
-        addRepliyWebService: gh<_i765.AddRepliyWebService>(),
+    gh.factory<_i413.LogOutCubit>(
+      () => _i413.LogOutCubit(
+        gh<_i477.BaseReposotrylogOut>(),
+        gh<_i131.SharedPreferencesUtils>(),
       ),
-    );
-    gh.factory<_i1031.AddRepliyCubit>(
-      () => _i1031.AddRepliyCubit(gh<_i462.BaseReposotryaddRepliy>()),
-    );
-    gh.factory<_i923.ChangeStatusCubit>(
-      () => _i923.ChangeStatusCubit(gh<_i429.BaseReposotrychangeStatus>()),
     );
     return this;
   }

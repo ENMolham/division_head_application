@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:division_head_application/Core/constant/colors_constant.dart';
 import 'package:division_head_application/Core/extension/screen_size_extension.dart';
 import 'package:division_head_application/Features/Widgets/custom_text.dart';
@@ -5,11 +6,18 @@ import 'package:flutter/material.dart';
 
 class RowItem {
   final String? text;
-  final double width;
   final int type;
   final Color? colortext;
+  final int flex;
+  final String? imageUrl;
 
-  RowItem({this.text, required this.width, required this.type, this.colortext});
+  RowItem({
+    this.text,
+    this.type = 0,
+    this.colortext,
+    this.flex = 1,
+    this.imageUrl,
+  });
 }
 
 class CustomRowContainerValue extends StatelessWidget {
@@ -25,7 +33,6 @@ class CustomRowContainerValue extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: context.width(1856),
       padding: EdgeInsets.symmetric(vertical: context.height(16)),
       decoration: BoxDecoration(
         border: Border(
@@ -38,8 +45,8 @@ class CustomRowContainerValue extends StatelessWidget {
       child: Row(
         children: items.map((item) {
           return item.type == 0
-              ? SizedBox(
-                  width: context.width(item.width),
+              ? Expanded(
+                  flex: item.flex,
                   child: CustomText(
                     text: item.text ?? "",
                     color: item.colortext ?? ColorConstant.black,
@@ -49,8 +56,35 @@ class CustomRowContainerValue extends StatelessWidget {
                     overflow: TextOverflow.fade,
                   ),
                 )
-              : SizedBox(
-                  width: context.width(item.width),
+              : item.type == 2
+              ? Expanded(
+                  flex: item.flex,
+                  child: Center(
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(50),
+                      child: CachedNetworkImage(
+                        imageUrl: item.imageUrl!,
+                        width: context.width(42),
+                        height: context.width(42),
+                        fit: BoxFit.cover,
+                        placeholder: (context, url) => Center(
+                          child: SizedBox(
+                            width: context.width(14),
+                            height: context.width(14),
+                            child: CircularProgressIndicator(strokeWidth: 2),
+                          ),
+                        ),
+                        errorWidget: (context, url, error) => Icon(
+                          Icons.person,
+                          size: context.iconSize(20),
+                          color: ColorConstant.grey,
+                        ),
+                      ),
+                    ),
+                  ),
+                )
+              : Expanded(
+                  flex: item.flex,
                   child: Center(
                     child: InkWell(
                       onTap: onTap,

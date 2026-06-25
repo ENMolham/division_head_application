@@ -35,6 +35,7 @@ class CustomRowData extends StatelessWidget {
             size: context.fontSize(12),
             fontWeight: FontWeight.bold,
             paddingRight: context.width(4),
+            overflow: TextOverflow.fade,
           ),
         ],
       ),

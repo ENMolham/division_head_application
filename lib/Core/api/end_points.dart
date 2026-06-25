@@ -14,4 +14,12 @@ class EndPoints {
 
   //notification
   static const String notificationUrl = "$baseUrl/";
+
+  // employees
+  static const String employeesPageUrl = "$baseUrl/";
+  static const String employeeDetailesPageUrl = "$baseUrl/";
+
+  //complaints
+  static const String complaintsPageUrl = "$baseUrl/";
+  static const String detailesComplaintsPageUrl = "$baseUrl/";
 }

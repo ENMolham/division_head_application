@@ -10,6 +10,7 @@ abstract class AddRepliyWebService {
     String idTransaction,
     List<PlatformFile>? files,
     String? text,
+    bool isTransaction,
   );
 }
 
@@ -24,8 +25,12 @@ class AddRepliyWebServiceImpl implements AddRepliyWebService {
     String idTransaction,
     List<PlatformFile>? files,
     String? text,
+    bool isTransaction,
   ) async {
-    final Map<String, dynamic> data = {'idTransaction': idTransaction};
+    final Map<String, dynamic> data = {
+      'idTransaction': idTransaction,
+      'isTransaction': isTransaction,
+    };
     if (text != null && text.trim().isNotEmpty) {
       data['text'] = text.trim();
     }

@@ -28,6 +28,8 @@ Data _$DataFromJson(Map<String, dynamic> json) => Data(
   dateReceiveTransaction: json['dateReceiveTransaction'] as String,
   dateEndTransaction: json['dateEndTransaction'] as String?,
   statusTransaction: json['statusTransaction'] as String,
+  employeeName: json['employeeName'] as String?,
+  isMyTransaction: json['isMyTransaction'] as bool,
 );
 
 Map<String, dynamic> _$DataToJson(Data instance) => <String, dynamic>{
@@ -36,7 +38,9 @@ Map<String, dynamic> _$DataToJson(Data instance) => <String, dynamic>{
   'nameUserSubmaitTransaction': instance.nameUserSubmaitTransaction,
   'nationalId': instance.nationalId,
   'dateSubmaitTransaction': instance.dateSubmaitTransaction,
+  'employeeName': instance.employeeName,
   'dateReceiveTransaction': instance.dateReceiveTransaction,
   'dateEndTransaction': instance.dateEndTransaction,
   'statusTransaction': instance.statusTransaction,
+  'isMyTransaction': instance.isMyTransaction,
 };

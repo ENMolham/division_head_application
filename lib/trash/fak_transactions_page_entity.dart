@@ -13,6 +13,7 @@ final TransactionsPageEntity faktransactionsPageEntity =
           "dateReceiveTransaction": "2026-06-11",
           "dateEndTransaction": "2026-06-15",
           "statusTransaction": "1",
+          "isMyTransaction": true,
         },
         {
           "transactionID": "TRX002",
@@ -23,6 +24,8 @@ final TransactionsPageEntity faktransactionsPageEntity =
           "dateReceiveTransaction": "2026-06-09",
           "dateEndTransaction": null,
           "statusTransaction": '2',
+          "employeeName": "محمد الأحمد",
+          "isMyTransaction": false,
         },
         {
           "transactionID": "TRX003",
@@ -33,6 +36,8 @@ final TransactionsPageEntity faktransactionsPageEntity =
           "dateReceiveTransaction": "2026-06-06",
           "dateEndTransaction": null,
           "statusTransaction": "3",
+          "employeeName": "محمد الأحمد",
+          "isMyTransaction": false,
         },
         {
           "transactionID": "TRX004",
@@ -43,6 +48,8 @@ final TransactionsPageEntity faktransactionsPageEntity =
           "dateReceiveTransaction": "2026-06-02",
           "dateEndTransaction": "2026-06-07",
           "statusTransaction": "4",
+          "employeeName": "محمد الأحمد",
+          "isMyTransaction": false,
         },
         {
           "transactionID": "TRX005",
@@ -53,6 +60,8 @@ final TransactionsPageEntity faktransactionsPageEntity =
           "dateReceiveTransaction": "2026-05-29",
           "dateEndTransaction": "2026-06-03",
           "statusTransaction": "5",
+          "employeeName": "محمد الأحمد",
+          "isMyTransaction": false,
         },
         {
           "transactionID": "TRX001",
@@ -63,6 +72,8 @@ final TransactionsPageEntity faktransactionsPageEntity =
           "dateReceiveTransaction": "2026-06-11",
           "dateEndTransaction": "2026-06-15",
           "statusTransaction": "6",
+          "employeeName": "محمد الأحمد",
+          "isMyTransaction": false,
         },
         {
           "transactionID": "TRX002",
@@ -73,6 +84,8 @@ final TransactionsPageEntity faktransactionsPageEntity =
           "dateReceiveTransaction": "2026-06-09",
           "dateEndTransaction": null,
           "statusTransaction": '7',
+          "employeeName": "محمد الأحمد",
+          "isMyTransaction": false,
         },
         {
           "transactionID": "TRX003",
@@ -83,6 +96,8 @@ final TransactionsPageEntity faktransactionsPageEntity =
           "dateReceiveTransaction": "2026-06-06",
           "dateEndTransaction": null,
           "statusTransaction": "3",
+          "employeeName": "محمد الأحمد",
+          "isMyTransaction": false,
         },
         {
           "transactionID": "TRX004",
@@ -93,6 +108,8 @@ final TransactionsPageEntity faktransactionsPageEntity =
           "dateReceiveTransaction": "2026-06-02",
           "dateEndTransaction": "2026-06-07",
           "statusTransaction": "4",
+          "employeeName": "محمد الأحمد",
+          "isMyTransaction": false,
         },
         {
           "transactionID": "TRX005",
@@ -103,6 +120,8 @@ final TransactionsPageEntity faktransactionsPageEntity =
           "dateReceiveTransaction": "2026-05-29",
           "dateEndTransaction": "2026-06-03",
           "statusTransaction": "5",
+          "employeeName": "محمد الأحمد",
+          "isMyTransaction": false,
         },
         {
           "transactionID": "TRX001",
@@ -113,6 +132,7 @@ final TransactionsPageEntity faktransactionsPageEntity =
           "dateReceiveTransaction": "2026-06-11",
           "dateEndTransaction": "2026-06-15",
           "statusTransaction": "1",
+          "isMyTransaction": true,
         },
         {
           "transactionID": "TRX001",
@@ -123,6 +143,7 @@ final TransactionsPageEntity faktransactionsPageEntity =
           "dateReceiveTransaction": "2026-06-11",
           "dateEndTransaction": "2026-06-15",
           "statusTransaction": "1",
+          "isMyTransaction": true,
         },
         {
           "transactionID": "TRX001",
@@ -133,6 +154,7 @@ final TransactionsPageEntity faktransactionsPageEntity =
           "dateReceiveTransaction": "2026-06-11",
           "dateEndTransaction": "2026-06-15",
           "statusTransaction": "1",
+          "isMyTransaction": true,
         },
         {
           "transactionID": "TRX001",
@@ -143,6 +165,7 @@ final TransactionsPageEntity faktransactionsPageEntity =
           "dateReceiveTransaction": "2026-06-11",
           "dateEndTransaction": "2026-06-15",
           "statusTransaction": "1",
+          "isMyTransaction": true,
         },
         {
           "transactionID": "TRX001",
@@ -153,6 +176,7 @@ final TransactionsPageEntity faktransactionsPageEntity =
           "dateReceiveTransaction": "2026-06-11",
           "dateEndTransaction": "2026-06-15",
           "statusTransaction": "1",
+          "isMyTransaction": true,
         },
         {
           "transactionID": "TRX001",
@@ -163,6 +187,7 @@ final TransactionsPageEntity faktransactionsPageEntity =
           "dateReceiveTransaction": "2026-06-11",
           "dateEndTransaction": "2026-06-15",
           "statusTransaction": "1",
+          "isMyTransaction": true,
         },
         {
           "transactionID": "TRX001",
@@ -173,6 +198,7 @@ final TransactionsPageEntity faktransactionsPageEntity =
           "dateReceiveTransaction": "2026-06-11",
           "dateEndTransaction": "2026-06-15",
           "statusTransaction": "1",
+          "isMyTransaction": true,
         },
         {
           "transactionID": "TRX001",
@@ -183,6 +209,7 @@ final TransactionsPageEntity faktransactionsPageEntity =
           "dateReceiveTransaction": "2026-06-11",
           "dateEndTransaction": "2026-06-15",
           "statusTransaction": "1",
+          "isMyTransaction": true,
         },
       ],
     });

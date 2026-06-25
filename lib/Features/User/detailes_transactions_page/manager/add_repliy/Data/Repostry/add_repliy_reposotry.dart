@@ -23,14 +23,15 @@ class AddRepliyReposotryImpl implements BaseReposotryaddRepliy {
     String idTransaction,
     List<PlatformFile>? files,
     String? text,
+    bool isTransaction,
   ) async {
     if (await _networkInfo.isConnected) {
       try {
         final response = await _addRepliyWebService.addRepliy(
           idTransaction,
-
           files,
           text,
+          isTransaction,
         );
         return Right(response);
       } catch (e) {

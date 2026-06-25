@@ -9,7 +9,12 @@ import 'package:flutter/material.dart';
 
 class CustomContainerDetailes extends StatefulWidget {
   final DetailesTransactionsPageEntity entity;
-  const CustomContainerDetailes({super.key, required this.entity});
+  final bool isMyTransaction;
+  const CustomContainerDetailes({
+    super.key,
+    required this.entity,
+    required this.isMyTransaction,
+  });
 
   @override
   State<CustomContainerDetailes> createState() =>
@@ -30,8 +35,6 @@ class _CustomContainerDetailesState extends State<CustomContainerDetailes> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: context.width(624),
-      height: context.height(1100),
       margin: EdgeInsets.only(
         top: context.height(18),
         right: context.width(18),
@@ -67,13 +70,14 @@ class _CustomContainerDetailesState extends State<CustomContainerDetailes> {
                   fontWeight: FontWeight.bold,
                 ),
                 Spacer(),
-                if (currentStatus.canChangeStatus)
+                if (currentStatus.canChangeStatus(isTransaction: true))
                   InkWell(
                     onTap: () async {
                       await showChangeStatusDialog(
                         context: context,
                         currentStatus: currentStatus,
                         transactionId: widget.entity.transactionID,
+                        isTransaction: true,
                       );
                     },
                     borderRadius: BorderRadius.circular(50),
@@ -89,67 +93,70 @@ class _CustomContainerDetailesState extends State<CustomContainerDetailes> {
               ],
             ),
           ),
-          SizedBox(
-            width: context.width(624),
-            height: context.height(930),
-            child: SingleChildScrollView(
-              child: Column(
-                children: [
-                  CustomRowData(
-                    keyText: "رقم المعاملة :",
-                    valueText: widget.entity.transactionID,
-                  ),
-                  CustomRowData(
-                    keyText: "اسم المعاملة :",
-                    valueText: widget.entity.transactionName,
-                  ),
-                  CustomRowData(
-                    keyText: "اسم مقدم المعاملة :",
-                    valueText: widget.entity.nameUserSubmaitTransaction,
-                  ),
-                  CustomRowData(
-                    keyText: "الرقم الوطني :",
-                    valueText: widget.entity.nationalId,
-                  ),
-                  CustomRowData(
-                    keyText: "تاريخ تقديم المعاملة :",
-                    valueText: widget.entity.dateSubmaitTransaction,
-                  ),
-                  if (widget.entity.dateEndTransaction != null)
+          Expanded(
+            child: Padding(
+              padding: EdgeInsets.only(bottom: context.height(18)),
+              child: SingleChildScrollView(
+                child: Column(
+                  children: [
                     CustomRowData(
-                      keyText: "تاريخ انتهاء المعاملة :",
-                      valueText: widget.entity.dateEndTransaction ?? "---",
+                      keyText: "رقم المعاملة :",
+                      valueText: widget.entity.transactionID,
                     ),
-                  if (widget.entity.transactionsCost != null)
                     CustomRowData(
-                      keyText: "رسوم المعاملة :",
-                      valueText: widget.entity.transactionsCost ?? "---",
+                      keyText: "اسم المعاملة :",
+                      valueText: widget.entity.transactionName,
                     ),
-                  if (widget.entity.transactionsPlacedPaied != null)
                     CustomRowData(
-                      keyText: "مكان دفع الإيصال :",
-                      valueText: widget.entity.transactionsPlacedPaied ?? "---",
+                      keyText: "اسم مقدم المعاملة :",
+                      valueText: widget.entity.nameUserSubmaitTransaction,
                     ),
-                  CustomRowData(
-                    keyText: "حالة المعاملة :",
-                    valueText: currentStatus.label,
-                    colorValueText: currentStatus.color,
-                  ),
-                  if (widget.entity.modelData != null)
-                    ListView.builder(
-                      shrinkWrap: true,
-                      physics: NeverScrollableScrollPhysics(),
-                      itemCount: widget.entity.modelData!.length,
-                      padding: EdgeInsets.only(bottom: context.height(18)),
-                      itemBuilder: (context, index) {
-                        return CustomRowData(
-                          keyText:
-                              "${widget.entity.modelData![index].datakey} :",
-                          valueText: widget.entity.modelData![index].dataValue,
-                        );
-                      },
+                    CustomRowData(
+                      keyText: "الرقم الوطني :",
+                      valueText: widget.entity.nationalId,
                     ),
-                ],
+                    CustomRowData(
+                      keyText: "تاريخ تقديم المعاملة :",
+                      valueText: widget.entity.dateSubmaitTransaction,
+                    ),
+                    if (widget.entity.dateEndTransaction != null)
+                      CustomRowData(
+                        keyText: "تاريخ انتهاء المعاملة :",
+                        valueText: widget.entity.dateEndTransaction ?? "---",
+                      ),
+                    if (widget.entity.transactionsCost != null)
+                      CustomRowData(
+                        keyText: "رسوم المعاملة :",
+                        valueText: widget.entity.transactionsCost ?? "---",
+                      ),
+                    if (widget.entity.transactionsPlacedPaied != null)
+                      CustomRowData(
+                        keyText: "مكان دفع الإيصال :",
+                        valueText:
+                            widget.entity.transactionsPlacedPaied ?? "---",
+                      ),
+                    CustomRowData(
+                      keyText: "حالة المعاملة :",
+                      valueText: currentStatus.label,
+                      colorValueText: currentStatus.color,
+                    ),
+                    if (widget.entity.modelData != null)
+                      ListView.builder(
+                        shrinkWrap: true,
+                        physics: NeverScrollableScrollPhysics(),
+                        itemCount: widget.entity.modelData!.length,
+                        padding: EdgeInsets.only(bottom: context.height(18)),
+                        itemBuilder: (context, index) {
+                          return CustomRowData(
+                            keyText:
+                                "${widget.entity.modelData![index].datakey} :",
+                            valueText:
+                                widget.entity.modelData![index].dataValue,
+                          );
+                        },
+                      ),
+                  ],
+                ),
               ),
             ),
           ),

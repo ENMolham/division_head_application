@@ -8,10 +8,12 @@ import 'package:flutter/material.dart';
 
 class CustomRowFilterSearchTransaction extends StatelessWidget {
   final TextEditingController searchController;
+  final String selectedWhoTransaction;
   final String selectedStatus;
   final String selectedDay;
   final String selectedMonth;
   final String selectedYear;
+  final ValueChanged<String> onWhoTransactionChanged;
   final ValueChanged<String> onStatusChanged;
   final ValueChanged<String> onDayChanged;
   final ValueChanged<String> onMonthChanged;
@@ -28,6 +30,8 @@ class CustomRowFilterSearchTransaction extends StatelessWidget {
     required this.onDayChanged,
     required this.onMonthChanged,
     required this.onYearChanged,
+    required this.selectedWhoTransaction,
+    required this.onWhoTransactionChanged,
   });
 
   @override
@@ -47,6 +51,16 @@ class CustomRowFilterSearchTransaction extends StatelessWidget {
             fontWeight: FontWeight.w600,
             paddingBottom: context.height(8),
             paddingLeft: context.width(6),
+          ),
+          CustomContainerFilter(
+            title:
+                FilterOptionsData.whoTransactionOptions.keys.first ==
+                    selectedWhoTransaction
+                ? 'معاملات الشعبة'
+                : "المعاملات",
+            options: FilterOptionsData.whoTransactionOptions,
+            initialValue: selectedWhoTransaction,
+            onChanged: onWhoTransactionChanged,
           ),
           CustomContainerFilter(
             title: "الحالة",

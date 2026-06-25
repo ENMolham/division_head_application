@@ -12,7 +12,12 @@ import 'dart:html' as html;
 
 class CustomContainerReplies extends StatefulWidget {
   final DetailesTransactionsPageEntity entity;
-  const CustomContainerReplies({super.key, required this.entity});
+  final bool isMyTransaction;
+  const CustomContainerReplies({
+    super.key,
+    required this.entity,
+    required this.isMyTransaction,
+  });
 
   @override
   State<CustomContainerReplies> createState() => _CustomContainerRepliesState();
@@ -92,8 +97,6 @@ class _CustomContainerRepliesState extends State<CustomContainerReplies> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: context.width(1214),
-      height: context.height(472),
       margin: EdgeInsets.only(
         top: context.height(18),
         right: context.width(18),
@@ -126,7 +129,8 @@ class _CustomContainerRepliesState extends State<CustomContainerReplies> {
                   fontWeight: FontWeight.bold,
                 ),
                 Spacer(),
-                if (widget.entity.statusTransaction.trim() == "3")
+                if (widget.entity.statusTransaction.trim() == "3" &&
+                    widget.isMyTransaction)
                   CustomButton(
                     topPadding: 0,
                     leftPadding: 0,
@@ -155,6 +159,7 @@ class _CustomContainerRepliesState extends State<CustomContainerReplies> {
                       await showAddReplyDialog(
                         context: context,
                         transactionId: widget.entity.transactionID,
+                        isTransaction: true,
                       );
                     },
                   ),
@@ -162,150 +167,150 @@ class _CustomContainerRepliesState extends State<CustomContainerReplies> {
             ),
           ),
           if (widget.entity.replies.isEmpty)
-            Container(
-              height: context.height(370),
-              margin: EdgeInsets.only(right: context.width(18)),
-              child: Center(
-                child: CustomText(
-                  text: "لا يوجد ردود",
-                  color: ColorConstant.grey,
-                  size: context.fontSize(14),
-                  fontWeight: FontWeight.bold,
-                ),
+            Center(
+              child: CustomText(
+                text: "لا يوجد ردود",
+                color: ColorConstant.grey,
+                size: context.fontSize(14),
+                fontWeight: FontWeight.bold,
               ),
             ),
           if (widget.entity.replies.isNotEmpty)
-            Container(
-              height: context.height(370),
-              margin: EdgeInsets.only(right: context.width(18)),
-              child: ListView.builder(
-                itemCount: widget.entity.replies.length,
-                padding: EdgeInsets.only(bottom: context.height(18)),
-                reverse: true,
-                itemBuilder: (context, index) {
-                  final item = widget
-                      .entity
-                      .replies[widget.entity.replies.length - 1 - index];
-                  return Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          CircleAvatar(
-                            radius: context.width(22),
-                            backgroundColor: item.type == "0"
-                                ? ColorConstant.deepGreen
-                                : ColorConstant.khaki,
-                            child: CustomText(
-                              text: item.name.substring(0, 1),
-                              color: ColorConstant.white,
-                              size: context.fontSize(14),
-                              fontWeight: FontWeight.bold,
-                              textAlign: TextAlign.center,
+            Expanded(
+              child: Padding(
+                padding: EdgeInsets.only(
+                  right: context.width(18),
+                  bottom: context.height(18),
+                ),
+                child: ListView.builder(
+                  itemCount: widget.entity.replies.length,
+                  padding: EdgeInsets.only(bottom: context.height(18)),
+                  reverse: true,
+                  itemBuilder: (context, index) {
+                    final item = widget
+                        .entity
+                        .replies[widget.entity.replies.length - 1 - index];
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            CircleAvatar(
+                              radius: context.width(22),
+                              backgroundColor: item.type == "0"
+                                  ? ColorConstant.deepGreen
+                                  : ColorConstant.khaki,
+                              child: CustomText(
+                                text: item.name.substring(0, 1),
+                                color: ColorConstant.white,
+                                size: context.fontSize(14),
+                                fontWeight: FontWeight.bold,
+                                textAlign: TextAlign.center,
+                              ),
                             ),
-                          ),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                CustomText(
-                                  text: item.name,
-                                  color: ColorConstant.grey,
-                                  size: context.fontSize(12),
-                                  fontWeight: FontWeight.bold,
-                                  paddingRight: context.width(8),
-                                ),
-                                if (item.text != null)
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
                                   CustomText(
-                                    text: item.text ?? "",
-                                    color: ColorConstant.black,
-                                    size: context.fontSize(13),
+                                    text: item.name,
+                                    color: ColorConstant.grey,
+                                    size: context.fontSize(12),
                                     fontWeight: FontWeight.bold,
                                     paddingRight: context.width(8),
-                                    paddingTop: context.height(12),
                                   ),
-                                if (item.attachments != null)
-                                  ListView.builder(
-                                    itemCount: item.attachments!.length,
-                                    shrinkWrap: true,
-                                    physics: NeverScrollableScrollPhysics(),
-                                    padding: EdgeInsets.zero,
-                                    itemBuilder: (context, index) {
-                                      final att = item.attachments![index];
-                                      return Padding(
-                                        padding: EdgeInsets.only(
-                                          right: context.width(8),
-                                          top: context.height(12),
-                                        ),
-                                        child: Row(
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.start,
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.start,
-                                          children: [
-                                            InkWell(
-                                              onTap: () {
-                                                openAttachment(
-                                                  att.attachmentPath,
-                                                );
-                                              },
-                                              child: Icon(
-                                                Icons.open_in_new,
-                                                size: context.iconSize(16),
-                                                color: ColorConstant.grey,
-                                              ),
-                                            ),
-                                            Padding(
-                                              padding: EdgeInsets.only(
-                                                right: context.width(12),
-                                              ),
-                                              child: InkWell(
+                                  if (item.text != null)
+                                    CustomText(
+                                      text: item.text ?? "",
+                                      color: ColorConstant.black,
+                                      size: context.fontSize(13),
+                                      fontWeight: FontWeight.bold,
+                                      paddingRight: context.width(8),
+                                      paddingTop: context.height(12),
+                                    ),
+                                  if (item.attachments != null)
+                                    ListView.builder(
+                                      itemCount: item.attachments!.length,
+                                      shrinkWrap: true,
+                                      physics: NeverScrollableScrollPhysics(),
+                                      padding: EdgeInsets.zero,
+                                      itemBuilder: (context, index) {
+                                        final att = item.attachments![index];
+                                        return Padding(
+                                          padding: EdgeInsets.only(
+                                            right: context.width(8),
+                                            top: context.height(12),
+                                          ),
+                                          child: Row(
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.start,
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.start,
+                                            children: [
+                                              InkWell(
                                                 onTap: () {
-                                                  downloadAttachment(
+                                                  openAttachment(
                                                     att.attachmentPath,
-                                                    att.attachmentName,
                                                   );
                                                 },
                                                 child: Icon(
-                                                  Icons.download,
+                                                  Icons.open_in_new,
                                                   size: context.iconSize(16),
                                                   color: ColorConstant.grey,
                                                 ),
                                               ),
-                                            ),
-                                            CustomText(
-                                              text: att.attachmentName,
-                                              color: ColorConstant.black,
-                                              size: context.fontSize(12),
-                                              fontWeight: FontWeight.bold,
-                                              paddingRight: context.width(12),
-                                            ),
-                                          ],
-                                        ),
-                                      );
-                                    },
-                                  ),
-                              ],
+                                              Padding(
+                                                padding: EdgeInsets.only(
+                                                  right: context.width(12),
+                                                ),
+                                                child: InkWell(
+                                                  onTap: () {
+                                                    downloadAttachment(
+                                                      att.attachmentPath,
+                                                      att.attachmentName,
+                                                    );
+                                                  },
+                                                  child: Icon(
+                                                    Icons.download,
+                                                    size: context.iconSize(16),
+                                                    color: ColorConstant.grey,
+                                                  ),
+                                                ),
+                                              ),
+                                              CustomText(
+                                                text: att.attachmentName,
+                                                color: ColorConstant.black,
+                                                size: context.fontSize(12),
+                                                fontWeight: FontWeight.bold,
+                                                paddingRight: context.width(12),
+                                              ),
+                                            ],
+                                          ),
+                                        );
+                                      },
+                                    ),
+                                ],
+                              ),
                             ),
-                          ),
-                          CustomText(
-                            text: item.date,
-                            color: ColorConstant.grey,
-                            size: context.fontSize(10),
-                            fontWeight: FontWeight.bold,
-                            paddingLeft: context.width(18),
-                          ),
-                        ],
-                      ),
-                      if (index != 0)
-                        Padding(
-                          padding: EdgeInsets.only(left: context.width(18)),
-                          child: Divider(color: ColorConstant.greyLight),
+                            CustomText(
+                              text: item.date,
+                              color: ColorConstant.grey,
+                              size: context.fontSize(10),
+                              fontWeight: FontWeight.bold,
+                              paddingLeft: context.width(18),
+                            ),
+                          ],
                         ),
-                    ],
-                  );
-                },
+                        if (index != 0)
+                          Padding(
+                            padding: EdgeInsets.only(left: context.width(18)),
+                            child: Divider(color: ColorConstant.greyLight),
+                          ),
+                      ],
+                    );
+                  },
+                ),
               ),
             ),
         ],

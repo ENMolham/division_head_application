@@ -1,4 +1,3 @@
-import 'package:division_head_application/Core/constant/colors_constant.dart';
 import 'package:division_head_application/Core/error/network_exceptions.dart';
 import 'package:division_head_application/Core/extension/screen_size_extension.dart';
 import 'package:division_head_application/Features/User/detailes_transactions_page/Data/Model/detailes_transactions_page_entity.dart';
@@ -14,7 +13,12 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 class DetailesTransactionsPage extends StatefulWidget {
   final String id;
-  const DetailesTransactionsPage({super.key, required this.id});
+  final bool isMyTransaction;
+  const DetailesTransactionsPage({
+    super.key,
+    required this.id,
+    required this.isMyTransaction,
+  });
   @override
   State<DetailesTransactionsPage> createState() =>
       _DetailesTransactionsPageState();
@@ -41,93 +45,90 @@ class _DetailesTransactionsPageState extends State<DetailesTransactionsPage> {
       value: cubit,
       child: Builder(
         builder: (context) {
-          return Scaffold(
-            backgroundColor: ColorConstant.deepGreen,
-            body: Container(
-              width: context.width(1892),
-              height: context.height(1045),
-              margin: EdgeInsets.symmetric(
-                horizontal: context.width(14),
-                vertical: context.height(14),
-              ),
-              decoration: BoxDecoration(
-                color: ColorConstant.white,
-                borderRadius: BorderRadius.circular(context.width(24)),
-              ),
-              child:
-                  BlocBuilder<
-                    DetailesTransactionsPageCubit,
-                    DetailesTransactionsPageState
-                  >(
-                    builder: (context, state) {
-                      return state.when(
-                        error: (NetworkExceptions networkExceptions) {
-                          return CustomError(
-                            width: context.screenWidth,
-                            height: context.height(745),
-                            iconsSize: context.iconSize(50),
-                            error: NetworkExceptions.getErrorMessage(
-                              networkExceptions,
+          return BlocBuilder<
+            DetailesTransactionsPageCubit,
+            DetailesTransactionsPageState
+          >(
+            builder: (context, state) {
+              return state.when(
+                error: (NetworkExceptions networkExceptions) {
+                  return CustomError(
+                    width: context.screenWidth,
+                    height: context.height(745),
+                    iconsSize: context.iconSize(50),
+                    error: NetworkExceptions.getErrorMessage(networkExceptions),
+                    onPressed: () {
+                      context
+                          .read<DetailesTransactionsPageCubit>()
+                          .fakEmitdetailesTransactionsPage(widget.id);
+                    },
+                    errorTextSize: context.fontSize(12),
+                  );
+                },
+                initial: () => SizedBox(),
+                loading: () {
+                  return SizedBox(
+                    child: Center(
+                      child: CircularProgressIndicator(
+                        strokeWidth: context.width(4),
+                      ),
+                    ),
+                  );
+                },
+                success:
+                    (
+                      DetailesTransactionsPageEntity
+                      detailesTransactionsPageEntity,
+                    ) {
+                      return Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Expanded(
+                            flex: 1,
+                            child: CustomContainerDetailes(
+                              entity: detailesTransactionsPageEntity,
+                              isMyTransaction: widget.isMyTransaction,
                             ),
-                            onPressed: () {
-                              context
-                                  .read<DetailesTransactionsPageCubit>()
-                                  .fakEmitdetailesTransactionsPage(widget.id);
-                            },
-                            errorTextSize: context.fontSize(12),
-                          );
-                        },
-                        initial: () => SizedBox(),
-                        loading: () {
-                          return SizedBox(
-                            child: Center(
-                              child: CircularProgressIndicator(
-                                strokeWidth: context.width(4),
-                              ),
-                            ),
-                          );
-                        },
-                        success:
-                            (
-                              DetailesTransactionsPageEntity
-                              detailesTransactionsPageEntity,
-                            ) {
-                              return Row(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  CustomContainerDetailes(
+                          ),
+                          Expanded(
+                            flex: 2,
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Expanded(
+                                  child: CustomContainerReplies(
                                     entity: detailesTransactionsPageEntity,
+                                    isMyTransaction: widget.isMyTransaction,
                                   ),
-                                  Column(
+                                ),
+                                Expanded(
+                                  child: Row(
                                     crossAxisAlignment:
                                         CrossAxisAlignment.start,
                                     children: [
-                                      CustomContainerReplies(
-                                        entity: detailesTransactionsPageEntity,
+                                      Expanded(
+                                        child: CustomContainerAttachments(
+                                          entity:
+                                              detailesTransactionsPageEntity,
+                                        ),
                                       ),
-                                      Row(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        children: [
-                                          CustomContainerAttachments(
-                                            entity:
-                                                detailesTransactionsPageEntity,
-                                          ),
-                                          CustomContainerLogsRecord(
-                                            entity:
-                                                detailesTransactionsPageEntity,
-                                          ),
-                                        ],
+                                      Expanded(
+                                        child: CustomContainerLogsRecord(
+                                          entity:
+                                              detailesTransactionsPageEntity,
+                                        ),
                                       ),
                                     ],
                                   ),
-                                ],
-                              );
-                            },
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
                       );
                     },
-                  ),
-            ),
+              );
+            },
           );
         },
       ),

@@ -99,8 +99,6 @@ class _CustomContainerAttachmentsState
       return isNewestFirst ? dateB.compareTo(dateA) : dateA.compareTo(dateB);
     });
     return Container(
-      width: context.width(598),
-      height: context.height(518),
       margin: EdgeInsets.only(
         top: context.height(18),
         right: context.width(18),
@@ -159,102 +157,102 @@ class _CustomContainerAttachmentsState
           ),
           if (widget.entity.attachments != null &&
               widget.entity.attachments!.isNotEmpty)
-            Container(
-              width: context.width(598),
-              height: context.height(422),
-              margin: EdgeInsets.symmetric(vertical: context.height(18)),
-              child: ListView.builder(
-                itemCount: attachments.length,
-                itemBuilder: (context, index) {
-                  final item = attachments[index];
-                  return Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        children: [
-                          CustomText(
-                            text: item.whoUploaded,
-                            color: ColorConstant.black,
-                            size: context.fontSize(12),
-                            fontWeight: FontWeight.bold,
-                            paddingRight: context.width(18),
-                          ),
-                          Spacer(),
-                          CustomText(
-                            text: item.attachmentUploadDate,
-                            color: ColorConstant.grey,
-                            size: context.fontSize(10),
-                            fontWeight: FontWeight.bold,
-                            paddingLeft: context.width(18),
-                          ),
-                        ],
-                      ),
-                      CustomText(
-                        text: item.attachmentName,
-                        color: ColorConstant.khaki,
-                        size: context.fontSize(10),
-                        fontWeight: FontWeight.bold,
-                        paddingRight: context.width(18),
-                        paddingTop: context.height(4),
-                      ),
-                      Padding(
-                        padding: EdgeInsets.only(
-                          right: context.width(18),
-                          top: context.height(14),
-                        ),
-                        child: Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          mainAxisAlignment: MainAxisAlignment.start,
+            Expanded(
+              child: Container(
+                margin: EdgeInsets.symmetric(vertical: context.height(18)),
+                child: ListView.builder(
+                  itemCount: attachments.length,
+                  itemBuilder: (context, index) {
+                    final item = attachments[index];
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
                           children: [
-                            InkWell(
-                              onTap: () {
-                                openAttachment(item.attachmentPath);
-                              },
-                              child: Icon(
-                                Icons.open_in_new,
-                                size: context.iconSize(16),
-                                color: ColorConstant.grey,
-                              ),
+                            CustomText(
+                              text: item.whoUploaded,
+                              color: ColorConstant.black,
+                              size: context.fontSize(12),
+                              fontWeight: FontWeight.bold,
+                              paddingRight: context.width(18),
                             ),
-                            Padding(
-                              padding: EdgeInsets.only(
-                                right: context.width(12),
-                              ),
-                              child: InkWell(
+                            Spacer(),
+                            CustomText(
+                              text: item.attachmentUploadDate,
+                              color: ColorConstant.grey,
+                              size: context.fontSize(10),
+                              fontWeight: FontWeight.bold,
+                              paddingLeft: context.width(18),
+                            ),
+                          ],
+                        ),
+                        CustomText(
+                          text: item.attachmentName,
+                          color: ColorConstant.khaki,
+                          size: context.fontSize(10),
+                          fontWeight: FontWeight.bold,
+                          paddingRight: context.width(18),
+                          paddingTop: context.height(4),
+                        ),
+                        Padding(
+                          padding: EdgeInsets.only(
+                            right: context.width(18),
+                            top: context.height(14),
+                          ),
+                          child: Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            mainAxisAlignment: MainAxisAlignment.start,
+                            children: [
+                              InkWell(
                                 onTap: () {
-                                  downloadAttachment(
-                                    item.attachmentPath,
-                                    item.attachmentName,
-                                  );
+                                  openAttachment(item.attachmentPath);
                                 },
                                 child: Icon(
-                                  Icons.download,
+                                  Icons.open_in_new,
                                   size: context.iconSize(16),
                                   color: ColorConstant.grey,
                                 ),
                               ),
-                            ),
-                            CustomText(
-                              text: item.attachmentName,
-                              color: ColorConstant.black,
-                              size: context.fontSize(11),
-                              fontWeight: FontWeight.bold,
-                              paddingRight: context.width(12),
-                            ),
-                          ],
+                              Padding(
+                                padding: EdgeInsets.only(
+                                  right: context.width(12),
+                                ),
+                                child: InkWell(
+                                  onTap: () {
+                                    downloadAttachment(
+                                      item.attachmentPath,
+                                      item.attachmentName,
+                                    );
+                                  },
+                                  child: Icon(
+                                    Icons.download,
+                                    size: context.iconSize(16),
+                                    color: ColorConstant.grey,
+                                  ),
+                                ),
+                              ),
+                              CustomText(
+                                text: item.attachmentName,
+                                color: ColorConstant.black,
+                                size: context.fontSize(11),
+                                fontWeight: FontWeight.bold,
+                                paddingRight: context.width(12),
+                              ),
+                            ],
+                          ),
                         ),
-                      ),
-                      Padding(
-                        padding: EdgeInsets.only(
-                          left: context.width(18),
-                          right: context.width(18),
-                          top: context.width(4),
+                        Padding(
+                          padding: EdgeInsets.only(
+                            left: context.width(18),
+                            right: context.width(18),
+                            top: context.width(4),
+                          ),
+                          child: Divider(color: ColorConstant.greyLight),
                         ),
-                        child: Divider(color: ColorConstant.greyLight),
-                      ),
-                    ],
-                  );
-                },
+                      ],
+                    );
+                  },
+                ),
               ),
             ),
         ],

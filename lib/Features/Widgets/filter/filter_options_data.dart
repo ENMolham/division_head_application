@@ -1,5 +1,11 @@
 class FilterOptionsData {
   FilterOptionsData._();
+
+  static const Map<String, String> whoTransactionOptions = {
+    '0': 'معاملات الشعبة',
+    '1': "معاملاتي",
+  };
+
   static const Map<String, String> statusOptions = {
     'الكل': 'الكل',
     '1': 'جديدة',
@@ -38,4 +44,12 @@ class FilterOptionsData {
       for (int y = currentYear; y > currentYear - yearsCount; y--) '$y': '$y',
     };
   }
+
+  static const Map<String, String> typeComplaintOptions = {
+    'الكل': 'الكل',
+    '0': "شكوى إدارية",
+    '1': "شكوى على معاملة",
+    '2': "شكوى على شكوى سابقة",
+    '3': "شكوى عامة",
+  };
 }

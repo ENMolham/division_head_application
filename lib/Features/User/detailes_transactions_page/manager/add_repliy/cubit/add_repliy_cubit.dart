@@ -22,6 +22,7 @@ class AddRepliyCubit extends Cubit<AddRepliyState> {
     String idTransaction,
     List<PlatformFile>? files,
     String? text,
+    bool isTransaction,
   ) async {
     emit(const AddRepliyState.loading());
     if (isClosed) return;
@@ -29,6 +30,7 @@ class AddRepliyCubit extends Cubit<AddRepliyState> {
       idTransaction,
       files,
       text,
+      isTransaction,
     );
     response.fold((l) => emit(AddRepliyState.error(l)), (r) {
       emit(AddRepliyState.success(r));
@@ -39,6 +41,7 @@ class AddRepliyCubit extends Cubit<AddRepliyState> {
     String idTransaction,
     List<PlatformFile>? files,
     String? text,
+    bool isTransaction,
   ) async {
     emit(const AddRepliyState.loading());
     if (isClosed) return;

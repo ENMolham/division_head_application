@@ -22,9 +22,11 @@ class Data {
   final String nameUserSubmaitTransaction;
   final String nationalId;
   final String dateSubmaitTransaction;
+  final String? employeeName;
   final String dateReceiveTransaction;
   final String? dateEndTransaction;
   final String statusTransaction;
+  final bool isMyTransaction;
 
   Data({
     required this.transactionID,
@@ -35,6 +37,8 @@ class Data {
     required this.dateReceiveTransaction,
     this.dateEndTransaction,
     required this.statusTransaction,
+    this.employeeName,
+    required this.isMyTransaction,
   });
 
   factory Data.fromJson(Map<String, dynamic> json) => _$DataFromJson(json);

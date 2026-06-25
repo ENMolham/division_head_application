@@ -180,7 +180,7 @@ class _CustomContainerFilterState extends State<CustomContainerFilter> {
                 CustomText(
                   text: _isAllSelected
                       ? widget.title
-                      : '${widget.title}: $_selectedLabel',
+                      : '${widget.title} : $_selectedLabel',
                   color: ColorConstant.black,
                   size: context.fontSize(14),
                   fontWeight: FontWeight.w500,

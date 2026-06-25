@@ -17,6 +17,7 @@ Future<TransactionStatus?> showChangeStatusDialog({
   required BuildContext context,
   required String transactionId,
   required TransactionStatus currentStatus,
+  bool isTransaction = true,
 }) {
   return showDialog<TransactionStatus>(
     context: context,
@@ -27,6 +28,7 @@ Future<TransactionStatus?> showChangeStatusDialog({
         child: ChangeStatusDialog(
           transactionId: transactionId,
           currentStatus: currentStatus,
+          isTransaction: isTransaction,
         ),
       );
     },
@@ -36,10 +38,12 @@ Future<TransactionStatus?> showChangeStatusDialog({
 class ChangeStatusDialog extends StatefulWidget {
   final String transactionId;
   final TransactionStatus currentStatus;
+  final bool isTransaction;
   const ChangeStatusDialog({
     super.key,
     required this.transactionId,
     required this.currentStatus,
+    this.isTransaction = true,
   });
 
   @override
@@ -137,7 +141,9 @@ class _ChangeStatusDialogState extends State<ChangeStatusDialog> {
 
   @override
   Widget build(BuildContext context) {
-    final allowedStatuses = widget.currentStatus.allowedNextStatuses;
+    final allowedStatuses = widget.currentStatus.allowedNextStatuses(
+      isTransaction: widget.isTransaction,
+    );
 
     return BlocListener<ChangeStatusCubit, ChangeStatusState>(
       listener: (context, state) {
@@ -150,7 +156,7 @@ class _ChangeStatusDialogState extends State<ChangeStatusDialog> {
             });
           },
           success: (s) {
-            context.pop();
+            context.popPage();
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
                 behavior: SnackBarBehavior.floating,
@@ -225,7 +231,7 @@ class _ChangeStatusDialogState extends State<ChangeStatusDialog> {
           ),
           if (!isLoading)
             InkWell(
-              onTap: () => context.pop(),
+              onTap: () => context.popPage(),
               borderRadius: BorderRadius.circular(context.width(20)),
               child: Icon(
                 Icons.close,
@@ -296,6 +302,7 @@ class _ChangeStatusDialogState extends State<ChangeStatusDialog> {
             final isSelected = selectedStatus == status;
             return StatusOption(
               status: status,
+              label: status.label,
               isSelected: isSelected,
               enabled: !isLoading,
               onTap: () {
@@ -401,7 +408,7 @@ class _ChangeStatusDialogState extends State<ChangeStatusDialog> {
         mainAxisAlignment: MainAxisAlignment.end,
         children: [
           TextButton(
-            onPressed: isLoading ? null : () => context.pop(),
+            onPressed: isLoading ? null : () => context.popPage(),
             style: TextButton.styleFrom(
               backgroundColor: ColorConstant.grey,
               padding: EdgeInsets.symmetric(
@@ -485,6 +492,7 @@ class StatusOption extends StatefulWidget {
   final bool isSelected;
   final bool enabled;
   final VoidCallback onTap;
+  final String label;
 
   const StatusOption({
     super.key,
@@ -492,6 +500,7 @@ class StatusOption extends StatefulWidget {
     required this.isSelected,
     required this.enabled,
     required this.onTap,
+    required this.label,
   });
 
   @override
@@ -542,7 +551,7 @@ class _StatusOptionState extends State<StatusOption> {
                 : null,
           ),
           child: CustomText(
-            text: widget.status.label,
+            text: widget.label,
             color: selected ? ColorConstant.white : color,
             size: context.fontSize(14),
             fontWeight: FontWeight.w600,

@@ -20,19 +20,23 @@ class TransactionsPageCubit extends Cubit<TransactionsPageState> {
 
   Future<void> emittransactionsPage(
     String? search,
+    String? selectedWhoTransaction,
     String? selectedStatus,
     String? selectedDay,
     String? selectedMonth,
     String? selectedYear,
+    bool isArchived,
   ) async {
     emit(const TransactionsPageState.loading());
     if (isClosed) return;
     final response = await _baseReposotrytransactionsPage.transactionsPage(
       search,
+      selectedWhoTransaction,
       selectedStatus,
       selectedDay,
       selectedMonth,
       selectedYear,
+      isArchived,
     );
     response.fold((l) => emit(TransactionsPageState.error(l)), (r) {
       emit(TransactionsPageState.success(r));
@@ -41,10 +45,12 @@ class TransactionsPageCubit extends Cubit<TransactionsPageState> {
 
   Future<void> fakEmittransactionsPage(
     String? search,
+    String? selectedWhoTransaction,
     String? selectedStatus,
     String? selectedDay,
     String? selectedMonth,
     String? selectedYear,
+    bool isArchived,
   ) async {
     emit(const TransactionsPageState.loading());
     if (isClosed) return;

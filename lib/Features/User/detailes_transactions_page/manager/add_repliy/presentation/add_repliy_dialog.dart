@@ -15,6 +15,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 Future<bool?> showAddReplyDialog({
   required BuildContext context,
   required String transactionId,
+  required bool isTransaction,
 }) {
   return showDialog<bool>(
     context: context,
@@ -22,7 +23,10 @@ Future<bool?> showAddReplyDialog({
     builder: (context) {
       return BlocProvider<AddRepliyCubit>(
         create: (_) => getIt<AddRepliyCubit>(),
-        child: AddReplyDialog(transactionId: transactionId),
+        child: AddReplyDialog(
+          transactionId: transactionId,
+          isTransaction: isTransaction,
+        ),
       );
     },
   );
@@ -30,7 +34,12 @@ Future<bool?> showAddReplyDialog({
 
 class AddReplyDialog extends StatefulWidget {
   final String transactionId;
-  const AddReplyDialog({super.key, required this.transactionId});
+  final bool isTransaction;
+  const AddReplyDialog({
+    super.key,
+    required this.transactionId,
+    required this.isTransaction,
+  });
 
   @override
   State<AddReplyDialog> createState() => _AddReplyDialogState();
@@ -97,6 +106,7 @@ class _AddReplyDialogState extends State<AddReplyDialog> {
       widget.transactionId,
       pickedFiles.isEmpty ? null : pickedFiles,
       replyController.text.trim().isEmpty ? null : replyController.text.trim(),
+      widget.isTransaction,
     );
   }
 
@@ -124,7 +134,7 @@ class _AddReplyDialogState extends State<AddReplyDialog> {
             });
           },
           success: (s) {
-            context.pop();
+            context.popPage();
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
                 behavior: SnackBarBehavior.floating,
@@ -184,7 +194,7 @@ class _AddReplyDialogState extends State<AddReplyDialog> {
           ),
           if (!isLoading)
             InkWell(
-              onTap: () => context.pop(),
+              onTap: () => context.popPage(),
               borderRadius: BorderRadius.circular(context.width(20)),
               child: Icon(
                 Icons.close,
@@ -272,7 +282,7 @@ class _AddReplyDialogState extends State<AddReplyDialog> {
         mainAxisAlignment: MainAxisAlignment.end,
         children: [
           TextButton(
-            onPressed: isLoading ? null : () => context.pop(),
+            onPressed: isLoading ? null : () => context.popPage(),
             style: TextButton.styleFrom(
               backgroundColor: ColorConstant.grey,
               padding: EdgeInsets.symmetric(

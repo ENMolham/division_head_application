@@ -2,18 +2,23 @@ import 'package:division_head_application/Core/constant/colors_constant.dart';
 import 'package:flutter/material.dart';
 
 enum TransactionStatus {
-  newTransaction,
-  underReview,
-  suspended,
-  transferred,
-  exceptionallyTransferred,
-  rejected,
-  finished,
+  waitingPayment, // 0  - معاملات فقط
+  newTransaction, // 1  - مشترك
+  underReview, // 2  - مشترك
+  suspended, // 3  - مشترك
+  transferred, // 4  - معاملات فقط
+  exceptionallyTransferred, // 5 - معاملات فقط
+  rejected, // 6  - مشترك
+  finished, // 7  - معاملات فقط
+  autoTransferred, // 8  - شكاوى فقط
+  processed, // 9  - شكاوى فقط
 }
 
 extension TransactionStatusX on TransactionStatus {
-  static TransactionStatus fromCode(String code) {
+  static TransactionStatus fromCode(String code, {bool isTransaction = true}) {
     switch (code.trim()) {
+      case "0":
+        return TransactionStatus.waitingPayment;
       case "1":
         return TransactionStatus.newTransaction;
       case "2":
@@ -26,13 +31,21 @@ extension TransactionStatusX on TransactionStatus {
         return TransactionStatus.exceptionallyTransferred;
       case "6":
         return TransactionStatus.rejected;
-      default:
+      case "7":
         return TransactionStatus.finished;
+      case "8":
+        return TransactionStatus.autoTransferred;
+      case "9":
+        return TransactionStatus.processed;
+      default:
+        return TransactionStatus.newTransaction;
     }
   }
 
   String get code {
     switch (this) {
+      case TransactionStatus.waitingPayment:
+        return "0";
       case TransactionStatus.newTransaction:
         return "1";
       case TransactionStatus.underReview:
@@ -47,11 +60,17 @@ extension TransactionStatusX on TransactionStatus {
         return "6";
       case TransactionStatus.finished:
         return "7";
+      case TransactionStatus.autoTransferred:
+        return "8";
+      case TransactionStatus.processed:
+        return "9";
     }
   }
 
   String get label {
     switch (this) {
+      case TransactionStatus.waitingPayment:
+        return "انتظار الدفع";
       case TransactionStatus.newTransaction:
         return "جديدة";
       case TransactionStatus.underReview:
@@ -66,11 +85,17 @@ extension TransactionStatusX on TransactionStatus {
         return "مرفوضة";
       case TransactionStatus.finished:
         return "منتهية";
+      case TransactionStatus.autoTransferred:
+        return "محولة تلقائياً";
+      case TransactionStatus.processed:
+        return "تمت المعالجة";
     }
   }
 
   Color get color {
     switch (this) {
+      case TransactionStatus.waitingPayment:
+        return ColorConstant.orange;
       case TransactionStatus.newTransaction:
         return ColorConstant.blue;
       case TransactionStatus.underReview:
@@ -85,35 +110,56 @@ extension TransactionStatusX on TransactionStatus {
         return ColorConstant.red;
       case TransactionStatus.finished:
         return ColorConstant.khaki;
+      case TransactionStatus.autoTransferred:
+        return ColorConstant.green;
+      case TransactionStatus.processed:
+        return ColorConstant.green;
     }
   }
 
-  List<TransactionStatus> get allowedNextStatuses {
-    switch (this) {
-      case TransactionStatus.newTransaction:
-        return [TransactionStatus.underReview];
-      case TransactionStatus.underReview:
-        return [
-          TransactionStatus.rejected,
-          TransactionStatus.transferred,
-          TransactionStatus.suspended,
-          TransactionStatus.exceptionallyTransferred,
-        ];
-      case TransactionStatus.suspended:
-        return [
-          TransactionStatus.transferred,
-          TransactionStatus.rejected,
-          TransactionStatus.exceptionallyTransferred,
-        ];
-      case TransactionStatus.transferred:
-      case TransactionStatus.exceptionallyTransferred:
-      case TransactionStatus.rejected:
-      case TransactionStatus.finished:
-        return [];
+  // الحالات المسموح الانتقال إليها حسب النوع
+  List<TransactionStatus> allowedNextStatuses({bool isTransaction = true}) {
+    if (isTransaction) {
+      switch (this) {
+        case TransactionStatus.newTransaction:
+          return [TransactionStatus.underReview];
+        case TransactionStatus.underReview:
+          return [
+            TransactionStatus.rejected,
+            TransactionStatus.transferred,
+            TransactionStatus.suspended,
+            TransactionStatus.exceptionallyTransferred,
+          ];
+        case TransactionStatus.suspended:
+          return [
+            TransactionStatus.transferred,
+            TransactionStatus.rejected,
+            TransactionStatus.exceptionallyTransferred,
+          ];
+        default:
+          return [];
+      }
+    } else {
+      // شكاوى
+      switch (this) {
+        case TransactionStatus.newTransaction:
+          return [TransactionStatus.underReview];
+        case TransactionStatus.underReview:
+          return [
+            TransactionStatus.rejected,
+            TransactionStatus.processed,
+            TransactionStatus.suspended,
+          ];
+        case TransactionStatus.suspended:
+          return [TransactionStatus.processed, TransactionStatus.rejected];
+        default:
+          return [];
+      }
     }
   }
 
-  bool get canChangeStatus => allowedNextStatuses.isNotEmpty;
+  bool canChangeStatus({bool isTransaction = true}) =>
+      allowedNextStatuses(isTransaction: isTransaction).isNotEmpty;
 }
 
 enum AttachmentRequirement { none, optional, required }
@@ -125,12 +171,11 @@ extension TransactionStatusAttachmentX on TransactionStatus {
         return AttachmentRequirement.required;
       case TransactionStatus.transferred:
       case TransactionStatus.exceptionallyTransferred:
+      case TransactionStatus.processed:
         return AttachmentRequirement.optional;
       case TransactionStatus.suspended:
         return AttachmentRequirement.none;
-      case TransactionStatus.newTransaction:
-      case TransactionStatus.underReview:
-      case TransactionStatus.finished:
+      default:
         return AttachmentRequirement.none;
     }
   }

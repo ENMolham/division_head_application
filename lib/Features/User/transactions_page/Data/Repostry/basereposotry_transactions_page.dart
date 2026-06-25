@@ -5,9 +5,11 @@ import 'package:division_head_application/Features/User/transactions_page/Data/M
 abstract class BaseReposotrytransactionsPage {
   Future<Either<NetworkExceptions, TransactionsPageEntity>> transactionsPage(
     String? search,
+    String? selectedWhoTransaction,
     String? selectedStatus,
     String? selectedDay,
     String? selectedMonth,
     String? selectedYear,
+    bool isArchived,
   );
 }

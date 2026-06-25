@@ -8,5 +8,6 @@ abstract class BaseReposotryaddRepliy {
     String idTransaction,
     List<PlatformFile>? files,
     String? text,
+    bool isTransaction,
   );
 }
