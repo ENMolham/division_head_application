@@ -20,9 +20,8 @@ class DetailesComplaintsPageWebServiceImpl
   Future<DetailesComplaintsPageEntity> detailesComplaintsPage(
     String idComplaint,
   ) async {
-    final response = await _apiConsumer.post(
-      EndPoints.detailesComplaintsPageUrl,
-      body: {'idComplaint': idComplaint},
+    final response = await _apiConsumer.get(
+      "${EndPoints.detailesComplaintsPageUrl}$idComplaint",
     );
     return DetailesComplaintsPageEntity.fromJson(response);
   }

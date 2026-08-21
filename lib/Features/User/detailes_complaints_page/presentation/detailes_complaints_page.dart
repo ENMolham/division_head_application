@@ -24,7 +24,7 @@ class _DetailesComplaintsPageState extends State<DetailesComplaintsPage> {
   void initState() {
     super.initState();
     cubit = getIt<DetailesComplaintsPageCubit>();
-    cubit.fakEmitdetailesComplaintsPage(widget.idComplaint);
+    cubit.emitdetailesComplaintsPage(widget.idComplaint);
   }
 
   @override
@@ -54,7 +54,7 @@ class _DetailesComplaintsPageState extends State<DetailesComplaintsPage> {
                     onPressed: () {
                       context
                           .read<DetailesComplaintsPageCubit>()
-                          .fakEmitdetailesComplaintsPage(widget.idComplaint);
+                          .emitdetailesComplaintsPage(widget.idComplaint);
                     },
                     errorTextSize: context.fontSize(12),
                   );

@@ -44,7 +44,7 @@ class _LoginPageState extends State<LoginPage> {
       child: Scaffold(
         backgroundColor: ColorConstant.deepGreen,
         body: SizedBox(
-          width: context.screenWidth,
+        width: context.screenWidth,
           height: context.screenHeight,
           child: Form(
             key: keyLogin,
@@ -86,6 +86,7 @@ class _LoginPageState extends State<LoginPage> {
                   controller: loginController,
                   validator: validateRequiredField,
                   fontSizeInput: context.fontSize(16),
+                  autofillHints: const [AutofillHints.email],
                   suffix: Icon(
                     Icons.person,
                     size: context.iconSize(28),
@@ -106,6 +107,7 @@ class _LoginPageState extends State<LoginPage> {
                       controller: passwordController,
                       validator: validateRequiredField,
                       fontSizeInput: context.fontSize(16),
+                      autofillHints: const [AutofillHints.password],
                       suffix: GestureDetector(
                         onTap: () => context
                             .read<LoginPasswordVisibilityCubit>()
@@ -160,7 +162,7 @@ class _LoginPageState extends State<LoginPage> {
                           ? null
                           : () {
                               if (keyLogin.currentState!.validate()) {
-                                context.read<LoginCubit>().fakEmitLogin(
+                                context.read<LoginCubit>().emitLogin(
                                   loginController.text,
                                   passwordController.text,
                                 );

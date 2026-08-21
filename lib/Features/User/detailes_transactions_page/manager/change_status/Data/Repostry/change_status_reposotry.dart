@@ -24,6 +24,7 @@ class ChangeStatusReposotryImpl implements BaseReposotrychangeStatus {
     String newStatus,
     List<PlatformFile>? files,
     String? text,
+    bool isTransaction,
   ) async {
     if (await _networkInfo.isConnected) {
       try {
@@ -32,6 +33,7 @@ class ChangeStatusReposotryImpl implements BaseReposotrychangeStatus {
           newStatus,
           files,
           text,
+          isTransaction,
         );
         return Right(response);
       } catch (e) {

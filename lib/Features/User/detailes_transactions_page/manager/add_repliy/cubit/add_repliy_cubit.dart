@@ -37,18 +37,18 @@ class AddRepliyCubit extends Cubit<AddRepliyState> {
     });
   }
 
-  Future<void> fakEmitaddRepliy(
-    String idTransaction,
-    List<PlatformFile>? files,
-    String? text,
-    bool isTransaction,
-  ) async {
-    emit(const AddRepliyState.loading());
-    if (isClosed) return;
-    await Future.delayed(const Duration(milliseconds: 1500));
-    emit(
-      AddRepliyState.success(AddRepliyEntity(message: "تم ارسال الرد بنجاح")),
-    );
-    return;
-  }
+  // Future<void> fakEmitaddRepliy(
+  //   String idTransaction,
+  //   List<PlatformFile>? files,
+  //   String? text,
+  //   bool isTransaction,
+  // ) async {
+  //   emit(const AddRepliyState.loading());
+  //   if (isClosed) return;
+  //   await Future.delayed(const Duration(milliseconds: 1500));
+  //   emit(
+  //     AddRepliyState.success(AddRepliyEntity(message: "تم ارسال الرد بنجاح")),
+  //   );
+  //   return;
+  // }
 }

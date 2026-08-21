@@ -27,28 +27,29 @@ class AddRepliyWebServiceImpl implements AddRepliyWebService {
     String? text,
     bool isTransaction,
   ) async {
-    final Map<String, dynamic> data = {
-      'idTransaction': idTransaction,
-      'isTransaction': isTransaction,
-    };
+    final Map<String, dynamic> data = {};
+    if (isTransaction == true) {
+      data['comment_type'] = "citizen_message";
+    }
     if (text != null && text.trim().isNotEmpty) {
-      data['text'] = text.trim();
+      isTransaction == true ? data['comment'] = text : data["body"] = text;
     }
     if (files != null && files.isNotEmpty) {
       for (int i = 0; i < files.length; i++) {
         final file = files[i];
         if (file.bytes != null) {
-          data['attashments[$i]'] = MultipartFile.fromBytes(
+          data['attachments[$i]'] = MultipartFile.fromBytes(
             file.bytes!,
             filename: file.name,
           );
         }
       }
     }
-
     final formData = FormData.fromMap(data);
     final response = await _apiConsumer.post(
-      EndPoints.addRepliyUrl,
+      isTransaction == true
+          ? "${EndPoints.addRepliyUrl}$idTransaction"
+          : "${EndPoints.complaintAddRepliyUrl}$idTransaction",
       formData: formData,
     );
     return AddRepliyEntity.fromJson(response);

@@ -12,6 +12,7 @@ enum TransactionStatus {
   finished, // 7  - معاملات فقط
   autoTransferred, // 8  - شكاوى فقط
   processed, // 9  - شكاوى فقط
+  returnedToPreviousOffice, // 10 - فقط معاملات
 }
 
 extension TransactionStatusX on TransactionStatus {
@@ -37,6 +38,8 @@ extension TransactionStatusX on TransactionStatus {
         return TransactionStatus.autoTransferred;
       case "9":
         return TransactionStatus.processed;
+      case "10":
+        return TransactionStatus.returnedToPreviousOffice;
       default:
         return TransactionStatus.newTransaction;
     }
@@ -64,6 +67,8 @@ extension TransactionStatusX on TransactionStatus {
         return "8";
       case TransactionStatus.processed:
         return "9";
+      case TransactionStatus.returnedToPreviousOffice:
+        return "10";
     }
   }
 
@@ -89,6 +94,8 @@ extension TransactionStatusX on TransactionStatus {
         return "محولة تلقائياً";
       case TransactionStatus.processed:
         return "تمت المعالجة";
+      case TransactionStatus.returnedToPreviousOffice:
+        return "إعادة إلى المكتب السابق";
     }
   }
 
@@ -114,6 +121,8 @@ extension TransactionStatusX on TransactionStatus {
         return ColorConstant.green;
       case TransactionStatus.processed:
         return ColorConstant.green;
+      case TransactionStatus.returnedToPreviousOffice:
+        return const Color(0xFF7E57C2);
     }
   }
 
@@ -129,13 +138,20 @@ extension TransactionStatusX on TransactionStatus {
             TransactionStatus.transferred,
             TransactionStatus.suspended,
             TransactionStatus.exceptionallyTransferred,
+            TransactionStatus.returnedToPreviousOffice,
           ];
         case TransactionStatus.suspended:
           return [
             TransactionStatus.transferred,
             TransactionStatus.rejected,
             TransactionStatus.exceptionallyTransferred,
+            TransactionStatus.returnedToPreviousOffice,
           ];
+        case TransactionStatus.transferred:
+        case TransactionStatus.exceptionallyTransferred:
+        case TransactionStatus.rejected:
+        case TransactionStatus.finished:
+        case TransactionStatus.returnedToPreviousOffice:
         default:
           return [];
       }
@@ -175,6 +191,8 @@ extension TransactionStatusAttachmentX on TransactionStatus {
         return AttachmentRequirement.optional;
       case TransactionStatus.suspended:
         return AttachmentRequirement.none;
+      case TransactionStatus.returnedToPreviousOffice:
+        return AttachmentRequirement.required;
       default:
         return AttachmentRequirement.none;
     }

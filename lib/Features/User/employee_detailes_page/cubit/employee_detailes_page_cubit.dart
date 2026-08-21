@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:division_head_application/Core/error/network_exceptions.dart';
 import 'package:division_head_application/Features/User/employee_detailes_page/Data/Model/employee_detailes_page_entity.dart';
 import 'package:division_head_application/Features/User/employee_detailes_page/Data/Repostry/basereposotry_employee_detailes_page.dart';
-import 'package:division_head_application/trash/fak_employee_detailes_page_entity.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:injectable/injectable.dart';
@@ -26,13 +25,5 @@ class EmployeeDetailesPageCubit extends Cubit<EmployeeDetailesPageState> {
     response.fold((l) => emit(EmployeeDetailesPageState.error(l)), (r) {
       emit(EmployeeDetailesPageState.success(r));
     });
-  }
-
-  Future<void> fakEmitemployeeDetailesPage(String idEmployee) async {
-    emit(const EmployeeDetailesPageState.loading());
-    if (isClosed) return;
-    await Future.delayed(const Duration(milliseconds: 1500));
-    emit(EmployeeDetailesPageState.success(fakemployeeDetailesPageEntity));
-    return;
   }
 }

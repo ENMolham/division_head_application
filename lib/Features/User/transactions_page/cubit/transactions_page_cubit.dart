@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:division_head_application/Core/error/network_exceptions.dart';
 import 'package:division_head_application/Features/User/transactions_page/Data/Model/transactions_page_entity.dart';
 import 'package:division_head_application/Features/User/transactions_page/Data/Repostry/basereposotry_transactions_page.dart';
-import 'package:division_head_application/trash/fak_transactions_page_entity.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:injectable/injectable.dart';
@@ -41,21 +40,5 @@ class TransactionsPageCubit extends Cubit<TransactionsPageState> {
     response.fold((l) => emit(TransactionsPageState.error(l)), (r) {
       emit(TransactionsPageState.success(r));
     });
-  }
-
-  Future<void> fakEmittransactionsPage(
-    String? search,
-    String? selectedWhoTransaction,
-    String? selectedStatus,
-    String? selectedDay,
-    String? selectedMonth,
-    String? selectedYear,
-    bool isArchived,
-  ) async {
-    emit(const TransactionsPageState.loading());
-    if (isClosed) return;
-    await Future.delayed(const Duration(milliseconds: 1500));
-    emit(TransactionsPageState.success(faktransactionsPageEntity));
-    return;
   }
 }

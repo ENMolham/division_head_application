@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:division_head_application/Core/constant/colors_constant.dart';
 import 'package:division_head_application/Core/error/network_exceptions.dart';
 import 'package:division_head_application/Core/extension/screen_size_extension.dart';
@@ -24,11 +26,12 @@ class ComplaintsPage extends StatefulWidget {
 
 class _ComplaintsPageState extends State<ComplaintsPage> {
   late final ComplaintsPageCubit cubit;
+  Timer? _searchDebounce;
   @override
   void initState() {
     super.initState();
     cubit = getIt<ComplaintsPageCubit>();
-    cubit.fakEmitcomplaintsPage(
+    cubit.emitcomplaintsPage(
       searchController.text,
       selectedTypeComplaint == "الكل" ? null : selectedTypeComplaint,
       selectedStatus == "الكل" ? null : selectedStatus,
@@ -42,13 +45,14 @@ class _ComplaintsPageState extends State<ComplaintsPage> {
   void dispose() {
     cubit.close();
     searchController.dispose();
+    _searchDebounce!.cancel();
     super.dispose();
   }
 
   final TextEditingController searchController = TextEditingController();
   String selectedTypeComplaint =
       FilterOptionsData.typeComplaintOptions.keys.first;
-  String selectedStatus = FilterOptionsData.statusOptions.keys.first;
+  String selectedStatus = FilterOptionsData.statusComplaintOptions.keys.first;
   String selectedDay = FilterOptionsData.dayOptions.keys.first;
   String selectedMonth = FilterOptionsData.monthOptions.keys.first;
   String selectedYear = FilterOptionsData.yearOptions().keys.first;
@@ -76,7 +80,7 @@ class _ComplaintsPageState extends State<ComplaintsPage> {
             selectedTypeComplaint: selectedTypeComplaint,
             onTypeComplaintChanged: (value) {
               setState(() => selectedTypeComplaint = value);
-              cubit.fakEmitcomplaintsPage(
+              cubit.emitcomplaintsPage(
                 searchController.text,
                 selectedTypeComplaint == "الكل" ? null : selectedTypeComplaint,
                 selectedStatus == "الكل" ? null : selectedStatus,
@@ -87,7 +91,7 @@ class _ComplaintsPageState extends State<ComplaintsPage> {
             },
             onStatusChanged: (value) {
               setState(() => selectedStatus = value);
-              cubit.fakEmitcomplaintsPage(
+              cubit.emitcomplaintsPage(
                 searchController.text,
                 selectedTypeComplaint == "الكل" ? null : selectedTypeComplaint,
                 selectedStatus == "الكل" ? null : selectedStatus,
@@ -98,7 +102,7 @@ class _ComplaintsPageState extends State<ComplaintsPage> {
             },
             onDayChanged: (value) {
               setState(() => selectedDay = value);
-              cubit.fakEmitcomplaintsPage(
+              cubit.emitcomplaintsPage(
                 searchController.text,
                 selectedTypeComplaint == "الكل" ? null : selectedTypeComplaint,
                 selectedStatus == "الكل" ? null : selectedStatus,
@@ -109,7 +113,7 @@ class _ComplaintsPageState extends State<ComplaintsPage> {
             },
             onMonthChanged: (value) {
               setState(() => selectedMonth = value);
-              cubit.fakEmitcomplaintsPage(
+              cubit.emitcomplaintsPage(
                 searchController.text,
                 selectedTypeComplaint == "الكل" ? null : selectedTypeComplaint,
                 selectedStatus == "الكل" ? null : selectedStatus,
@@ -120,7 +124,7 @@ class _ComplaintsPageState extends State<ComplaintsPage> {
             },
             onYearChanged: (value) {
               setState(() => selectedYear = value);
-              cubit.fakEmitcomplaintsPage(
+              cubit.emitcomplaintsPage(
                 searchController.text,
                 selectedTypeComplaint == "الكل" ? null : selectedTypeComplaint,
                 selectedStatus == "الكل" ? null : selectedStatus,
@@ -128,6 +132,22 @@ class _ComplaintsPageState extends State<ComplaintsPage> {
                 selectedMonth == "الكل" ? null : selectedMonth,
                 selectedYear == "الكل" ? null : selectedYear,
               );
+            },
+            onSearchChanged: (String value) {
+              _searchDebounce?.cancel();
+              _searchDebounce = Timer(const Duration(milliseconds: 700), () {
+                if (!mounted) return;
+                cubit.emitcomplaintsPage(
+                  searchController.text,
+                  selectedTypeComplaint == "الكل"
+                      ? null
+                      : selectedTypeComplaint,
+                  selectedStatus == "الكل" ? null : selectedStatus,
+                  selectedDay == "الكل" ? null : selectedDay,
+                  selectedMonth == "الكل" ? null : selectedMonth,
+                  selectedYear == "الكل" ? null : selectedYear,
+                );
+              });
             },
           ),
           CustomContainerRowTitel(
@@ -153,7 +173,7 @@ class _ComplaintsPageState extends State<ComplaintsPage> {
                     iconsSize: context.iconSize(50),
                     error: NetworkExceptions.getErrorMessage(networkExceptions),
                     onPressed: () {
-                      cubit.fakEmitcomplaintsPage(
+                      cubit.emitcomplaintsPage(
                         searchController.text,
                         selectedTypeComplaint == "الكل"
                             ? null
@@ -266,12 +286,12 @@ class _ComplaintsPageState extends State<ComplaintsPage> {
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
                                 Icon(
-                                  Icons.file_copy,
+                                  Icons.report_problem_outlined,
                                   size: context.iconSize(42),
                                   color: ColorConstant.grey,
                                 ),
                                 CustomText(
-                                  text: "لا يوجد معاملات مقدمة حالياً",
+                                  text: "لا يوجد شكاوى مقدمة حالياً",
                                   color: ColorConstant.grey,
                                   size: context.fontSize(12),
                                   fontWeight: FontWeight.bold,

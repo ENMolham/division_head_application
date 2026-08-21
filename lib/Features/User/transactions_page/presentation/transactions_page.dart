@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:division_head_application/Core/constant/colors_constant.dart';
 import 'package:division_head_application/Core/error/network_exceptions.dart';
 import 'package:division_head_application/Core/extension/navigation_service.dart';
@@ -26,15 +28,14 @@ class TransactionsPage extends StatefulWidget {
 
 class _TransactionsPageState extends State<TransactionsPage> {
   late final TransactionsPageCubit cubit;
+  Timer? _searchDebounce;
   @override
   void initState() {
     super.initState();
     cubit = getIt<TransactionsPageCubit>();
-    cubit.fakEmittransactionsPage(
+    cubit.emittransactionsPage(
       searchController.text,
-      selectedWhoTransaction == 'معاملات الشعبة'
-          ? null
-          : selectedWhoTransaction,
+      selectedWhoTransaction == 'معاملات الشعبة' ? "0" : selectedWhoTransaction,
       selectedStatus == "الكل" ? null : selectedStatus,
       selectedDay == "الكل" ? null : selectedDay,
       selectedMonth == "الكل" ? null : selectedMonth,
@@ -47,6 +48,7 @@ class _TransactionsPageState extends State<TransactionsPage> {
   void dispose() {
     cubit.close();
     searchController.dispose();
+    _searchDebounce!.cancel();
     super.dispose();
   }
 
@@ -95,10 +97,10 @@ class _TransactionsPageState extends State<TransactionsPage> {
             selectedYear: selectedYear,
             onWhoTransactionChanged: (value) {
               setState(() => selectedWhoTransaction = value);
-              cubit.fakEmittransactionsPage(
+              cubit.emittransactionsPage(
                 searchController.text,
                 selectedWhoTransaction == 'معاملات الشعبة'
-                    ? null
+                    ? "0"
                     : selectedWhoTransaction,
                 selectedStatus == "الكل" ? null : selectedStatus,
                 selectedDay == "الكل" ? null : selectedDay,
@@ -109,10 +111,10 @@ class _TransactionsPageState extends State<TransactionsPage> {
             },
             onStatusChanged: (value) {
               setState(() => selectedStatus = value);
-              cubit.fakEmittransactionsPage(
+              cubit.emittransactionsPage(
                 searchController.text,
                 selectedWhoTransaction == 'معاملات الشعبة'
-                    ? null
+                    ? "0"
                     : selectedWhoTransaction,
                 selectedStatus == "الكل" ? null : selectedStatus,
                 selectedDay == "الكل" ? null : selectedDay,
@@ -123,10 +125,10 @@ class _TransactionsPageState extends State<TransactionsPage> {
             },
             onDayChanged: (value) {
               setState(() => selectedDay = value);
-              cubit.fakEmittransactionsPage(
+              cubit.emittransactionsPage(
                 searchController.text,
                 selectedWhoTransaction == 'معاملات الشعبة'
-                    ? null
+                    ? "0"
                     : selectedWhoTransaction,
                 selectedStatus == "الكل" ? null : selectedStatus,
                 selectedDay == "الكل" ? null : selectedDay,
@@ -137,10 +139,10 @@ class _TransactionsPageState extends State<TransactionsPage> {
             },
             onMonthChanged: (value) {
               setState(() => selectedMonth = value);
-              cubit.fakEmittransactionsPage(
+              cubit.emittransactionsPage(
                 searchController.text,
                 selectedWhoTransaction == 'معاملات الشعبة'
-                    ? null
+                    ? "0"
                     : selectedWhoTransaction,
                 selectedStatus == "الكل" ? null : selectedStatus,
                 selectedDay == "الكل" ? null : selectedDay,
@@ -151,10 +153,10 @@ class _TransactionsPageState extends State<TransactionsPage> {
             },
             onYearChanged: (value) {
               setState(() => selectedYear = value);
-              cubit.fakEmittransactionsPage(
+              cubit.emittransactionsPage(
                 searchController.text,
                 selectedWhoTransaction == 'معاملات الشعبة'
-                    ? null
+                    ? "0"
                     : selectedWhoTransaction,
                 selectedStatus == "الكل" ? null : selectedStatus,
                 selectedDay == "الكل" ? null : selectedDay,
@@ -162,6 +164,23 @@ class _TransactionsPageState extends State<TransactionsPage> {
                 selectedYear == "الكل" ? null : selectedYear,
                 widget.isArchived,
               );
+            },
+            onSearchChanged: (String value) {
+              _searchDebounce?.cancel();
+              _searchDebounce = Timer(const Duration(milliseconds: 700), () {
+                if (!mounted) return;
+                cubit.emittransactionsPage(
+                  searchController.text,
+                  selectedWhoTransaction == 'معاملات الشعبة'
+                      ? "0"
+                      : selectedWhoTransaction,
+                  selectedStatus == "الكل" ? null : selectedStatus,
+                  selectedDay == "الكل" ? null : selectedDay,
+                  selectedMonth == "الكل" ? null : selectedMonth,
+                  selectedYear == "الكل" ? null : selectedYear,
+                  widget.isArchived,
+                );
+              });
             },
           ),
           selectedWhoTransaction.trim() == "0"
@@ -202,7 +221,7 @@ class _TransactionsPageState extends State<TransactionsPage> {
                     iconsSize: context.iconSize(50),
                     error: NetworkExceptions.getErrorMessage(networkExceptions),
                     onPressed: () {
-                      cubit.fakEmittransactionsPage(
+                      cubit.emittransactionsPage(
                         searchController.text,
                         selectedWhoTransaction == 'معاملات الشعبة'
                             ? null

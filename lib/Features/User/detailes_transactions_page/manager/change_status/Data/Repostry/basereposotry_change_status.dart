@@ -9,5 +9,6 @@ abstract class BaseReposotrychangeStatus {
     String newStatus,
     List<PlatformFile>? files,
     String? text,
+    bool isTransaction,
   );
 }

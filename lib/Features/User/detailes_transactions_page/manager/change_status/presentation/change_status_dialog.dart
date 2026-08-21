@@ -125,6 +125,7 @@ class _ChangeStatusDialogState extends State<ChangeStatusDialog> {
       reasonController.text.trim().isEmpty
           ? null
           : reasonController.text.trim(),
+      widget.isTransaction,
     );
   }
 

@@ -34,6 +34,38 @@ import 'Features/User/complaints_page/Data/Repostry/complaints_page_reposotry.da
     as _i709;
 import 'Features/User/complaints_page/Data/Web%20Service/complaints_page_webservice.dart'
     as _i828;
+import 'Features/User/control_panel/manager/complaints_section/cubit/complaints_section_cubit.dart'
+    as _i941;
+import 'Features/User/control_panel/manager/complaints_section/Data/Repostry/basereposotry_complaints_section.dart'
+    as _i742;
+import 'Features/User/control_panel/manager/complaints_section/Data/Repostry/complaints_section_reposotry.dart'
+    as _i982;
+import 'Features/User/control_panel/manager/complaints_section/Data/Web%20Service/complaints_section_webservice.dart'
+    as _i122;
+import 'Features/User/control_panel/manager/division_section/cubit/division_section_cubit.dart'
+    as _i91;
+import 'Features/User/control_panel/manager/division_section/Data/Repostry/basereposotry_division_section.dart'
+    as _i772;
+import 'Features/User/control_panel/manager/division_section/Data/Repostry/division_section_reposotry.dart'
+    as _i635;
+import 'Features/User/control_panel/manager/division_section/Data/Web%20Service/division_section_webservice.dart'
+    as _i1034;
+import 'Features/User/control_panel/manager/get_number_notifications/cubit/get_number_notifications_cubit.dart'
+    as _i620;
+import 'Features/User/control_panel/manager/get_number_notifications/Data/Repostry/basereposotry_get_number_notifications.dart'
+    as _i215;
+import 'Features/User/control_panel/manager/get_number_notifications/Data/Repostry/get_number_notifications_reposotry.dart'
+    as _i793;
+import 'Features/User/control_panel/manager/get_number_notifications/Data/Web%20Service/get_number_notifications_webservice.dart'
+    as _i104;
+import 'Features/User/control_panel/manager/transactions_section/cubit/transactions_section_cubit.dart'
+    as _i620;
+import 'Features/User/control_panel/manager/transactions_section/Data/Repostry/basereposotry_transactions_section.dart'
+    as _i815;
+import 'Features/User/control_panel/manager/transactions_section/Data/Repostry/transactions_section_reposotry.dart'
+    as _i379;
+import 'Features/User/control_panel/manager/transactions_section/Data/Web%20Service/transactions_section_webservice.dart'
+    as _i300;
 import 'Features/User/detailes_complaints_page/cubit/detailes_complaints_page_cubit.dart'
     as _i141;
 import 'Features/User/detailes_complaints_page/Data/Repostry/basereposotry_detailes_complaints_page.dart'
@@ -96,14 +128,10 @@ import 'Features/User/transactions_page/Data/Repostry/transactions_page_reposotr
     as _i638;
 import 'Features/User/transactions_page/Data/Web%20Service/transactions_page_webservice.dart'
     as _i139;
-import 'Features/User/transactions_page/manager/logout/cubit/logout_cubit.dart'
-    as _i413;
-import 'Features/User/transactions_page/manager/logout/Data/Repostry/basereposotry_logout.dart'
-    as _i477;
-import 'Features/User/transactions_page/manager/logout/Data/Repostry/logout_reposotry.dart'
-    as _i32;
-import 'Features/User/transactions_page/manager/logout/Data/Web%20Service/logout_webservice.dart'
-    as _i588;
+import 'Features/Auth/logout/cubit/logout_cubit.dart' as _i413;
+import 'Features/Auth/logout/Data/Repostry/basereposotry_logout.dart' as _i477;
+import 'Features/Auth/logout/Data/Repostry/logout_reposotry.dart' as _i32;
+import 'Features/Auth/logout/Data/Web Service/logout_webservice.dart' as _i588;
 
 extension GetItInjectableX on _i174.GetIt {
   // initializes the registration of main-scope dependencies inside of GetIt
@@ -130,14 +158,36 @@ extension GetItInjectableX on _i174.GetIt {
     gh.singleton<_i720.DetailesComplaintsPageWebService>(
       () => _i720.DetailesComplaintsPageWebServiceImpl(gh<_i989.ApiConsumer>()),
     );
+    gh.singleton<_i300.TransactionsSectionWebService>(
+      () => _i300.TransactionsSectionWebServiceImpl(gh<_i989.ApiConsumer>()),
+    );
+    gh.singleton<_i815.BaseReposotrytransactionsSection>(
+      () => _i379.TransactionsSectionReposotryImpl(
+        networkInfo: gh<_i1071.NetworkInfo>(),
+        transactionsSectionWebService:
+            gh<_i300.TransactionsSectionWebService>(),
+      ),
+    );
+    gh.singleton<_i122.ComplaintsSectionWebService>(
+      () => _i122.ComplaintsSectionWebServiceImpl(gh<_i989.ApiConsumer>()),
+    );
     gh.singleton<_i927.NotificationWebService>(
       () => _i927.NotificationWebServiceImpl(gh<_i989.ApiConsumer>()),
     );
     gh.singleton<_i139.TransactionsPageWebService>(
       () => _i139.TransactionsPageWebServiceImpl(gh<_i989.ApiConsumer>()),
     );
+    gh.singleton<_i742.BaseReposotrycomplaintsSection>(
+      () => _i982.ComplaintsSectionReposotryImpl(
+        networkInfo: gh<_i1071.NetworkInfo>(),
+        complaintsSectionWebService: gh<_i122.ComplaintsSectionWebService>(),
+      ),
+    );
     gh.singleton<_i710.EmployeesPageWebService>(
       () => _i710.EmployeesPageWebServiceImpl(gh<_i989.ApiConsumer>()),
+    );
+    gh.singleton<_i1034.DivisionSectionWebService>(
+      () => _i1034.DivisionSectionWebServiceImpl(gh<_i989.ApiConsumer>()),
     );
     gh.singleton<_i6.EmployeeDetailesPageWebService>(
       () => _i6.EmployeeDetailesPageWebServiceImpl(gh<_i989.ApiConsumer>()),
@@ -146,6 +196,11 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i95.NotificationReposotryImpl(
         networkInfo: gh<_i1071.NetworkInfo>(),
         notificationWebService: gh<_i927.NotificationWebService>(),
+      ),
+    );
+    gh.factory<_i620.TransactionsSectionCubit>(
+      () => _i620.TransactionsSectionCubit(
+        gh<_i815.BaseReposotrytransactionsSection>(),
       ),
     );
     gh.singleton<_i17.BaseReposotryemployeeDetailesPage>(
@@ -171,6 +226,9 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.singleton<_i786.LoginWebService>(
       () => _i786.LoginWebServiceImpl(gh<_i989.ApiConsumer>()),
+    );
+    gh.singleton<_i104.GetNumberNotificationsWebService>(
+      () => _i104.GetNumberNotificationsWebServiceImpl(gh<_i989.ApiConsumer>()),
     );
     gh.singleton<_i171.BaseReposotrycomplaintsPage>(
       () => _i709.ComplaintsPageReposotryImpl(
@@ -213,6 +271,11 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i912.NotificationCubit>(
       () => _i912.NotificationCubit(gh<_i101.BaseReposotrynotification>()),
     );
+    gh.factory<_i941.ComplaintsSectionCubit>(
+      () => _i941.ComplaintsSectionCubit(
+        gh<_i742.BaseReposotrycomplaintsSection>(),
+      ),
+    );
     gh.singleton<_i848.BaseReposotryLogin>(
       () => _i983.LoginReposotryImpl(
         networkInfo: gh<_i1071.NetworkInfo>(),
@@ -229,6 +292,13 @@ extension GetItInjectableX on _i174.GetIt {
             gh<_i856.DetailesTransactionsPageWebService>(),
       ),
     );
+    gh.singleton<_i215.BaseReposotrygetNumberNotifications>(
+      () => _i793.GetNumberNotificationsReposotryImpl(
+        networkInfo: gh<_i1071.NetworkInfo>(),
+        getNumberNotificationsWebService:
+            gh<_i104.GetNumberNotificationsWebService>(),
+      ),
+    );
     gh.factory<_i146.TransactionsPageCubit>(
       () => _i146.TransactionsPageCubit(
         gh<_i1038.BaseReposotrytransactionsPage>(),
@@ -241,6 +311,12 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i410.ChangeStatusReposotryImpl(
         networkInfo: gh<_i1071.NetworkInfo>(),
         changeStatusWebService: gh<_i569.ChangeStatusWebService>(),
+      ),
+    );
+    gh.singleton<_i772.BaseReposotrydivisionSection>(
+      () => _i635.DivisionSectionReposotryImpl(
+        networkInfo: gh<_i1071.NetworkInfo>(),
+        divisionSectionWebService: gh<_i1034.DivisionSectionWebService>(),
       ),
     );
     gh.factory<_i775.ComplaintsPageCubit>(
@@ -270,6 +346,14 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i848.BaseReposotryLogin>(),
         gh<_i131.SharedPreferencesUtils>(),
       ),
+    );
+    gh.factory<_i620.GetNumberNotificationsCubit>(
+      () => _i620.GetNumberNotificationsCubit(
+        gh<_i215.BaseReposotrygetNumberNotifications>(),
+      ),
+    );
+    gh.factory<_i91.DivisionSectionCubit>(
+      () => _i91.DivisionSectionCubit(gh<_i772.BaseReposotrydivisionSection>()),
     );
     gh.factory<_i413.LogOutCubit>(
       () => _i413.LogOutCubit(

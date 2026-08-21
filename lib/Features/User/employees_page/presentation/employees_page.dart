@@ -26,7 +26,7 @@ class _EmployeesPageState extends State<EmployeesPage> {
   void initState() {
     super.initState();
     cubit = getIt<EmployeesPageCubit>();
-    cubit.fakEmitemployeesPage();
+    cubit.emitemployeesPage();
   }
 
   @override
@@ -68,7 +68,7 @@ class _EmployeesPageState extends State<EmployeesPage> {
                     iconsSize: context.iconSize(50),
                     error: NetworkExceptions.getErrorMessage(networkExceptions),
                     onPressed: () {
-                      cubit.fakEmitemployeesPage();
+                      cubit.emitemployeesPage();
                     },
                     errorTextSize: context.fontSize(12),
                   );

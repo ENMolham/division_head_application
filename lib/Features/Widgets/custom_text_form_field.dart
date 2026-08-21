@@ -28,6 +28,8 @@ class CustomTextFormField extends StatelessWidget {
   final int? minLines;
   final int? maxLines;
   final bool? isDense;
+  final double? paddingVertical;
+  final Iterable<String>? autofillHints;
 
   const CustomTextFormField({
     super.key,
@@ -55,6 +57,8 @@ class CustomTextFormField extends StatelessWidget {
     this.maxLines = 1,
     this.colorBorder,
     this.isDense,
+    this.paddingVertical,
+    this.autofillHints,
   });
 
   @override
@@ -79,6 +83,7 @@ class CustomTextFormField extends StatelessWidget {
           textAlign: textAlign,
           textAlignVertical: TextAlignVertical.center,
           onChanged: onChanged,
+          autofillHints: autofillHints,
           style: TextStyle(
             fontWeight: fontWeightInput,
             fontSize: fontSizeInput,
@@ -88,7 +93,7 @@ class CustomTextFormField extends StatelessWidget {
             fillColor: fillColor,
             contentPadding: EdgeInsets.symmetric(
               horizontal: context.width(8),
-              vertical: context.height(0),
+              vertical: paddingVertical ?? context.height(0),
             ),
             filled: true,
             isDense: isDense ?? true,

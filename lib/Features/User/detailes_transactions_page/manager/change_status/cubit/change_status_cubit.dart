@@ -23,6 +23,7 @@ class ChangeStatusCubit extends Cubit<ChangeStatusState> {
     String newStatus,
     List<PlatformFile>? files,
     String? text,
+    bool isTransaction,
   ) async {
     emit(const ChangeStatusState.loading());
     if (isClosed) return;
@@ -31,26 +32,27 @@ class ChangeStatusCubit extends Cubit<ChangeStatusState> {
       newStatus,
       files,
       text,
+      isTransaction,
     );
     response.fold((l) => emit(ChangeStatusState.error(l)), (r) {
       emit(ChangeStatusState.success(r));
     });
   }
 
-  Future<void> fakEmitchangeStatus(
-    String idTransaction,
-    String newStatus,
-    List<PlatformFile>? files,
-    String? text,
-  ) async {
-    emit(const ChangeStatusState.loading());
-    if (isClosed) return;
-    await Future.delayed(const Duration(milliseconds: 1500));
-    emit(
-      ChangeStatusState.success(
-        ChangeStatusEntity(message: "تم تغير الحالة بنجاح"),
-      ),
-    );
-    return;
-  }
+  // Future<void> fakEmitchangeStatus(
+  //   String idTransaction,
+  //   String newStatus,
+  //   List<PlatformFile>? files,
+  //   String? text,
+  // ) async {
+  //   emit(const ChangeStatusState.loading());
+  //   if (isClosed) return;
+  //   await Future.delayed(const Duration(milliseconds: 1500));
+  //   emit(
+  //     ChangeStatusState.success(
+  //       ChangeStatusEntity(message: "تم تغير الحالة بنجاح"),
+  //     ),
+  //   );
+  //   return;
+  // }
 }

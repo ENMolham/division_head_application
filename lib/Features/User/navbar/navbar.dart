@@ -83,7 +83,10 @@ class Navbar extends StatelessWidget {
                   ),
                   Spacer(),
                   Padding(
-                    padding: EdgeInsets.symmetric(vertical: context.height(24)),
+                    padding: EdgeInsets.symmetric(
+                      vertical: context.height(24),
+                      horizontal: context.width(24),
+                    ),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [

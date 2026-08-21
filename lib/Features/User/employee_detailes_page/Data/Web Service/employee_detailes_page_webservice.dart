@@ -18,9 +18,8 @@ class EmployeeDetailesPageWebServiceImpl
   Future<EmployeeDetailesPageEntity> employeeDetailesPage(
     String idEmployee,
   ) async {
-    final response = await _apiConsumer.post(
-      EndPoints.employeeDetailesPageUrl,
-      body: {"idEmployee": idEmployee},
+    final response = await _apiConsumer.get(
+      "${EndPoints.employeeDetailesPageUrl}$idEmployee",
     );
     return EmployeeDetailesPageEntity.fromJson(response);
   }

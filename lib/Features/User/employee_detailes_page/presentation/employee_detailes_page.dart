@@ -24,7 +24,7 @@ class _EmployeeDetailesPageState extends State<EmployeeDetailesPage> {
   void initState() {
     super.initState();
     cubit = getIt<EmployeeDetailesPageCubit>();
-    cubit.fakEmitemployeeDetailesPage(widget.idEmployee);
+    cubit.emitemployeeDetailesPage(widget.idEmployee);
   }
 
   @override
@@ -41,7 +41,7 @@ class _EmployeeDetailesPageState extends State<EmployeeDetailesPage> {
                 iconsSize: context.iconSize(50),
                 error: NetworkExceptions.getErrorMessage(networkExceptions),
                 onPressed: () {
-                  cubit.fakEmitemployeeDetailesPage(widget.idEmployee);
+                  cubit.emitemployeeDetailesPage(widget.idEmployee);
                 },
                 errorTextSize: context.fontSize(12),
               );
