@@ -3,12 +3,15 @@ import 'dart:async';
 import 'package:division_head_application/Core/constant/colors_constant.dart';
 import 'package:division_head_application/Core/extension/screen_size_extension.dart';
 import 'package:division_head_application/Features/User/detailes_transactions_page/Data/Model/detailes_transactions_page_entity.dart';
+import 'package:division_head_application/Features/User/detailes_transactions_page/cubit/detailes_transactions_page_cubit.dart';
 import 'package:division_head_application/Features/User/detailes_transactions_page/manager/add_repliy/presentation/add_repliy_dialog.dart';
 import 'package:division_head_application/Features/Widgets/custom_button.dart';
 import 'package:division_head_application/Features/Widgets/custom_text.dart';
 import 'package:flutter/material.dart';
 // ignore: avoid_web_libraries_in_flutter, deprecated_member_use
 import 'dart:html' as html;
+
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class CustomContainerReplies extends StatefulWidget {
   final DetailesTransactionsPageEntity entity;
@@ -130,7 +133,7 @@ class _CustomContainerRepliesState extends State<CustomContainerReplies> {
                 ),
                 Spacer(),
                 if (widget.entity.statusTransaction.trim() == "3" &&
-                    widget.isMyTransaction)
+                    widget.isMyTransaction == true)
                   CustomButton(
                     topPadding: 0,
                     leftPadding: 0,
@@ -156,26 +159,36 @@ class _CustomContainerRepliesState extends State<CustomContainerReplies> {
                       ],
                     ),
                     onTap: () async {
-                      await showAddReplyDialog(
+                      final result = await showAddReplyDialog(
                         context: context,
                         transactionId: widget.entity.transactionID,
                         isTransaction: true,
                       );
+                      if (result != null && context.mounted) {
+                        context
+                            .read<DetailesTransactionsPageCubit>()
+                            .emitdetailesTransactionsPage(
+                              widget.entity.transactionID,
+                            );
+                      }
                     },
                   ),
               ],
             ),
           ),
-          if (widget.entity.replies.isEmpty)
-            Center(
-              child: CustomText(
-                text: "لا يوجد ردود",
-                color: ColorConstant.grey,
-                size: context.fontSize(14),
-                fontWeight: FontWeight.bold,
+          if (widget.entity.replies == null || widget.entity.replies!.isEmpty)
+            Expanded(
+              child: Center(
+                child: CustomText(
+                  text: "لا يوجد ردود",
+                  color: ColorConstant.grey,
+                  size: context.fontSize(14),
+                  fontWeight: FontWeight.bold,
+                ),
               ),
             ),
-          if (widget.entity.replies.isNotEmpty)
+          if (widget.entity.replies != null &&
+              widget.entity.replies!.isNotEmpty)
             Expanded(
               child: Padding(
                 padding: EdgeInsets.only(
@@ -183,13 +196,13 @@ class _CustomContainerRepliesState extends State<CustomContainerReplies> {
                   bottom: context.height(18),
                 ),
                 child: ListView.builder(
-                  itemCount: widget.entity.replies.length,
+                  itemCount: widget.entity.replies!.length,
                   padding: EdgeInsets.only(bottom: context.height(18)),
                   reverse: true,
                   itemBuilder: (context, index) {
                     final item = widget
                         .entity
-                        .replies[widget.entity.replies.length - 1 - index];
+                        .replies![widget.entity.replies!.length - 1 - index];
                     return Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [

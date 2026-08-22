@@ -26,6 +26,11 @@ import 'Features/Auth/login/cubit/login_password_visibility_cubit.dart' as _i72;
 import 'Features/Auth/login/Data/Repostry/basereposotry_login.dart' as _i848;
 import 'Features/Auth/login/Data/Repostry/login_reposotry.dart' as _i983;
 import 'Features/Auth/login/Data/Web%20Service/login_webservice.dart' as _i786;
+import 'Features/Auth/logout/cubit/logout_cubit.dart' as _i883;
+import 'Features/Auth/logout/Data/Repostry/basereposotry_logout.dart' as _i926;
+import 'Features/Auth/logout/Data/Repostry/logout_reposotry.dart' as _i233;
+import 'Features/Auth/logout/Data/Web%20Service/logout_webservice.dart'
+    as _i515;
 import 'Features/User/complaints_page/cubit/complaints_page_cubit.dart'
     as _i775;
 import 'Features/User/complaints_page/Data/Repostry/basereposotry_complaints_page.dart'
@@ -128,10 +133,6 @@ import 'Features/User/transactions_page/Data/Repostry/transactions_page_reposotr
     as _i638;
 import 'Features/User/transactions_page/Data/Web%20Service/transactions_page_webservice.dart'
     as _i139;
-import 'Features/Auth/logout/cubit/logout_cubit.dart' as _i413;
-import 'Features/Auth/logout/Data/Repostry/basereposotry_logout.dart' as _i477;
-import 'Features/Auth/logout/Data/Repostry/logout_reposotry.dart' as _i32;
-import 'Features/Auth/logout/Data/Web Service/logout_webservice.dart' as _i588;
 
 extension GetItInjectableX on _i174.GetIt {
   // initializes the registration of main-scope dependencies inside of GetIt
@@ -174,6 +175,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.singleton<_i927.NotificationWebService>(
       () => _i927.NotificationWebServiceImpl(gh<_i989.ApiConsumer>()),
     );
+    gh.singleton<_i515.LogOutWebService>(
+      () => _i515.LogOutWebServiceImpl(gh<_i989.ApiConsumer>()),
+    );
     gh.singleton<_i139.TransactionsPageWebService>(
       () => _i139.TransactionsPageWebServiceImpl(gh<_i989.ApiConsumer>()),
     );
@@ -214,9 +218,6 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i5.EmployeeDetailesPageCubit(
         gh<_i17.BaseReposotryemployeeDetailesPage>(),
       ),
-    );
-    gh.singleton<_i588.LogOutWebService>(
-      () => _i588.LogOutWebServiceImpl(gh<_i989.ApiConsumer>()),
     );
     gh.singleton<_i569.ChangeStatusWebService>(
       () => _i569.ChangeStatusWebServiceImpl(gh<_i989.ApiConsumer>()),
@@ -299,6 +300,12 @@ extension GetItInjectableX on _i174.GetIt {
             gh<_i104.GetNumberNotificationsWebService>(),
       ),
     );
+    gh.singleton<_i926.BaseReposotrylogOut>(
+      () => _i233.LogOutReposotryImpl(
+        networkInfo: gh<_i1071.NetworkInfo>(),
+        logOutWebService: gh<_i515.LogOutWebService>(),
+      ),
+    );
     gh.factory<_i146.TransactionsPageCubit>(
       () => _i146.TransactionsPageCubit(
         gh<_i1038.BaseReposotrytransactionsPage>(),
@@ -335,10 +342,10 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i963.BaseReposotrydetailesComplaintsPage>(),
       ),
     );
-    gh.singleton<_i477.BaseReposotrylogOut>(
-      () => _i32.LogOutReposotryImpl(
-        networkInfo: gh<_i1071.NetworkInfo>(),
-        logOutWebService: gh<_i588.LogOutWebService>(),
+    gh.factory<_i883.LogOutCubit>(
+      () => _i883.LogOutCubit(
+        gh<_i926.BaseReposotrylogOut>(),
+        gh<_i131.SharedPreferencesUtils>(),
       ),
     );
     gh.factory<_i323.LoginCubit>(
@@ -354,12 +361,6 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i91.DivisionSectionCubit>(
       () => _i91.DivisionSectionCubit(gh<_i772.BaseReposotrydivisionSection>()),
-    );
-    gh.factory<_i413.LogOutCubit>(
-      () => _i413.LogOutCubit(
-        gh<_i477.BaseReposotrylogOut>(),
-        gh<_i131.SharedPreferencesUtils>(),
-      ),
     );
     return this;
   }

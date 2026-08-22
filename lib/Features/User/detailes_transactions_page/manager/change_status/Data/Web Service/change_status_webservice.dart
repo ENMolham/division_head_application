@@ -39,18 +39,32 @@ class ChangeStatusWebServiceImpl implements ChangeStatusWebService {
     if (text != null && text.trim().isNotEmpty) {
       data['text'] = text;
     }
-    if (files != null && files.isNotEmpty) {
-      for (int i = 0; i < files.length; i++) {
-        final file = files[i];
-        if (file.bytes != null) {
-          data['files[$i]'] = MultipartFile.fromBytes(
-            file.bytes!,
-            filename: file.name,
-          );
+    if (isTransaction == true) {
+      if (files != null && files.isNotEmpty) {
+        for (int i = 0; i < files.length; i++) {
+          final file = files[i];
+          if (file.bytes != null) {
+            data['files[$i]'] = MultipartFile.fromBytes(
+              file.bytes!,
+              filename: file.name,
+            );
+          }
         }
       }
     }
-
+    if (isTransaction == false) {
+      if (files != null && files.isNotEmpty) {
+        for (int i = 0; i < files.length; i++) {
+          final file = files[i];
+          if (file.bytes != null) {
+            data['attachments[$i]'] = MultipartFile.fromBytes(
+              file.bytes!,
+              filename: file.name,
+            );
+          }
+        }
+      }
+    }
     final formData = FormData.fromMap(data);
     final response = await _apiConsumer.post(
       isTransaction == true

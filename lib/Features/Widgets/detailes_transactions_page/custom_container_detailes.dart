@@ -1,11 +1,13 @@
 import 'package:division_head_application/Core/constant/colors_constant.dart';
 import 'package:division_head_application/Core/extension/screen_size_extension.dart';
 import 'package:division_head_application/Features/User/detailes_transactions_page/Data/Model/detailes_transactions_page_entity.dart';
+import 'package:division_head_application/Features/User/detailes_transactions_page/cubit/detailes_transactions_page_cubit.dart';
 import 'package:division_head_application/Features/Widgets/custom_text.dart';
 import 'package:division_head_application/Features/User/detailes_transactions_page/manager/change_status/presentation/change_status_dialog.dart';
 import 'package:division_head_application/Features/Widgets/detailes_transactions_page/custom_row_data.dart';
 import 'package:division_head_application/Features/Widgets/transaction_status_enum.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class CustomContainerDetailes extends StatefulWidget {
   final DetailesTransactionsPageEntity entity;
@@ -30,6 +32,16 @@ class _CustomContainerDetailesState extends State<CustomContainerDetailes> {
     currentStatus = TransactionStatusX.fromCode(
       widget.entity.statusTransaction,
     );
+  }
+
+  @override
+  void didUpdateWidget(covariant CustomContainerDetailes oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.entity.statusTransaction != widget.entity.statusTransaction) {
+      currentStatus = TransactionStatusX.fromCode(
+        widget.entity.statusTransaction,
+      );
+    }
   }
 
   @override
@@ -70,15 +82,23 @@ class _CustomContainerDetailesState extends State<CustomContainerDetailes> {
                   fontWeight: FontWeight.bold,
                 ),
                 Spacer(),
-                if (currentStatus.canChangeStatus(isTransaction: true))
+                if (widget.isMyTransaction == true &&
+                    currentStatus.canChangeStatus(isTransaction: true))
                   InkWell(
                     onTap: () async {
-                      await showChangeStatusDialog(
+                      final result = await showChangeStatusDialog(
                         context: context,
                         currentStatus: currentStatus,
                         transactionId: widget.entity.transactionID,
                         isTransaction: true,
                       );
+                      if (result != null && context.mounted) {
+                        context
+                            .read<DetailesTransactionsPageCubit>()
+                            .emitdetailesTransactionsPage(
+                              widget.entity.transactionID,
+                            );
+                      }
                     },
                     borderRadius: BorderRadius.circular(50),
                     child: Padding(
@@ -123,17 +143,6 @@ class _CustomContainerDetailesState extends State<CustomContainerDetailes> {
                       CustomRowData(
                         keyText: "تاريخ انتهاء المعاملة :",
                         valueText: widget.entity.dateEndTransaction ?? "---",
-                      ),
-                    if (widget.entity.transactionsCost != null)
-                      CustomRowData(
-                        keyText: "رسوم المعاملة :",
-                        valueText: widget.entity.transactionsCost ?? "---",
-                      ),
-                    if (widget.entity.transactionsPlacedPaied != null)
-                      CustomRowData(
-                        keyText: "مكان دفع الإيصال :",
-                        valueText:
-                            widget.entity.transactionsPlacedPaied ?? "---",
                       ),
                     CustomRowData(
                       keyText: "حالة المعاملة :",

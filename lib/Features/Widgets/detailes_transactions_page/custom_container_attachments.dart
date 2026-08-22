@@ -1,6 +1,6 @@
+import 'package:division_head_application/Features/User/detailes_transactions_page/Data/Model/detailes_transactions_page_entity.dart';
 import 'package:division_head_application/Core/constant/colors_constant.dart';
 import 'package:division_head_application/Core/extension/screen_size_extension.dart';
-import 'package:division_head_application/Features/User/detailes_transactions_page/Data/Model/detailes_transactions_page_entity.dart';
 import 'package:division_head_application/Features/Widgets/custom_text.dart';
 import 'package:flutter/material.dart';
 // ignore: avoid_web_libraries_in_flutter, deprecated_member_use
@@ -91,11 +91,12 @@ class _CustomContainerAttachmentsState
 
   @override
   Widget build(BuildContext context) {
-    final attachments = [...widget.entity.attachments!];
+    final attachments = widget.entity.attachments ?? [];
 
     attachments.sort((a, b) {
       final dateA = DateTime.parse(a.attachmentUploadDate);
       final dateB = DateTime.parse(b.attachmentUploadDate);
+
       return isNewestFirst ? dateB.compareTo(dateA) : dateA.compareTo(dateB);
     });
     return Container(

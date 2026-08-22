@@ -23,8 +23,8 @@ DetailesTransactionsPageEntity _$DetailesTransactionsPageEntityFromJson(
   timeline: (json['timeline'] as List<dynamic>)
       .map((e) => Timeline.fromJson(e as Map<String, dynamic>))
       .toList(),
-  replies: (json['replies'] as List<dynamic>)
-      .map((e) => Replies.fromJson(e as Map<String, dynamic>))
+  replies: (json['replies'] as List<dynamic>?)
+      ?.map((e) => Replies.fromJson(e as Map<String, dynamic>))
       .toList(),
   modelData: (json['modelData'] as List<dynamic>?)
       ?.map((e) => ModelData.fromJson(e as Map<String, dynamic>))
